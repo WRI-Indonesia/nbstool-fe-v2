@@ -1,0 +1,40 @@
+{
+  "result": {
+    "people": {
+      "demography": {
+        "pria": 127465.0,
+        "pria_pct": 51.16692625122433,
+        "social": "The selected area is located in KAB. BARITO SELATAN District of KALIMANTAN TENGAH Province which has 249,116 of people with 10 total number of household that could be impacted by the project. Population density in this district/city is 0.57 people/sq km with 2.00%/year of population growth.The province has 3,758 people have migrated.",
+        "u_10_30": 138622.0,
+        "u_10_30_pct": 55.64556270974165,
+        "u_31_50": 75980.0,
+        "u_31_50_pct": 30.499847460620757,
+        "u_a50": 34514.0,
+        "u_a50_pct": 13.854589829637598,
+        "wanita": 121651.0,
+        "wanita_pct": 48.83307374877567
+      },
+      "education": {
+        "junior": 91210.0,
+        "university": 17390.0
+      },
+      "employment": {
+        "pengangguran": 66285.6901,
+        "pengangguran_pct": 26.608363212318764,
+        "sektor": "Belum atau Tidak Bekerja",
+        "top_3_sektor": "Belum atau Tidak Bekerja, Mengurus Rumah, Pelajar, Wiraswasta, Nelayan, Pensiunan, Perdagangan, Guru, Perawat, Lainnya, Pengangguran, Pengacara"
+      },
+      "ethnicity": [],
+      "health": {
+        "facilities": 27,
+        "med_work": 1
+      },
+      "water": {
+        "ground_water": 22.850000381469727,
+        "other": 66.52999877929688,
+        "surface_water": 10.619999885559082,
+        "water_yield": "732,939.19"
+      }
+    }
+  }
+}

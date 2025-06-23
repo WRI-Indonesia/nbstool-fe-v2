@@ -1,0 +1,52 @@
+import * as XLSX from "xlsx";
+import { defineEventHandler } from "h3";
+import { prisma } from "~/prisma/db";
+import { translationCodeHandler } from "~/utils/error-handler";
+import { LayerDto } from "~/models/cms/interactive-map/layer.dto";
+
+export default defineEventHandler(async (event) => {
+  const translationCode = (
+    getRouterParam(event, "lang") as string
+  ).toLowerCase();
+  translationCodeHandler(translationCode);
+
+  const data = await prisma.cms.findFirstOrThrow({
+    where: { lang: translationCode },
+    select: { layer: true },
+  });
+  const layer = data.layer as unknown as LayerDto;
+
+  // Create a new workbook
+  const workbook = XLSX.utils.book_new();
+
+  // Function to add data to a worksheet
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const addDataToWorksheet = (sheetName: string, data: any[]): void => {
+    const worksheet = XLSX.utils.json_to_sheet(data);
+    XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
+  };
+
+  // Add data to different worksheets
+  addDataToWorksheet("Group", layer.layers);
+  addDataToWorksheet(
+    "Layer",
+    layer.layers.flatMap((layer) => layer.items),
+  );
+
+  // Use a buffer to store the Excel file in memory
+  const buffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
+
+  // Set response headers for file download
+  event.node.res.setHeader(
+    "Content-Disposition",
+    `attachment; filename="interactive-map_layer-${translationCode}-cms-${new Date().toLocaleDateString()}.xlsx"`,
+  );
+  event.node.res.setHeader(
+    "Content-Type",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  );
+
+  // Send the buffer directly in the response
+  event.node.res.end(buffer);
+});

@@ -1,0 +1,129 @@
+{
+  "result": {
+    "site_information": {
+      "administrative_boundaries": {
+        "adm_bound": "The selected area is located in Kab. Barito Selatan, Kalimantan Tengah, Indonesia with an approximate area of 28,752 hectares.",
+        "country": "INDONESIA",
+        "forest_cover": "The selected area has forest coverage of 57.38% of total project area. From the total area, 0% is designated as Protected Area",
+        "project_area": 28752.0,
+        "province": "KALIMANTAN TIMUR"
+      },
+      "annual_deforestation_rate": {
+        "graph_data": [
+          2.8458, 2.295, 3.2283, 1.395, 2.0268, 1.0008, 7.1199, 2.0466, 2.664,
+          3.5244, 2.0133
+        ],
+        "number": "-65.2 ha/year",
+        "text": "The annual historical rate of deforestation in the selected area in the past 10 years is -1.62%"
+      },
+      "deforestation_risk": {
+        "risk_type": "High Risk Level",
+        "risk_type_long": "Most of the selected area has high risk of deforestation."
+      },
+      "disaster_risk": {
+        "drought": "None risk",
+        "extreme_weather": "None risk",
+        "floods": "None risk",
+        "landslides": "None risk"
+      },
+      "driver_of_deforestation": {
+        "driver_list": [
+          {
+            "area": "2,475.6 ha",
+            "area_pct": "4.16%",
+            "driver": "Other land with tree cover"
+          },
+          {
+            "area": "311.8 ha",
+            "area_pct": "0.52%",
+            "driver": "Short vegetation"
+          },
+          {
+            "area": "281.4 ha",
+            "area_pct": "0.47%",
+            "driver": "Built-up"
+          },
+          {
+            "area": "29.0 ha",
+            "area_pct": "0.05%",
+            "driver": "Surface water"
+          },
+          {
+            "area": "3.2 ha",
+            "area_pct": "0.01%",
+            "driver": "Tree plantation"
+          },
+          {
+            "area": "1.6 ha",
+            "area_pct": "0.00%",
+            "driver": "Cropland"
+          },
+          {
+            "area": "0.8 ha",
+            "area_pct": "0.00%",
+            "driver": "Sparse vegetation"
+          }
+        ],
+        "driver_text": "Deforestation in the selected area in the past 10 years is driven by Other land with tree cover (2,475.6 ha, 4.16%), Short vegetation (311.8 ha, 0.52%), Built-up (281.4 ha, 0.47%), Surface water (29.0 ha, 0.05%), Tree plantation (3.2 ha, 0.01%), Cropland (1.6 ha, 0.00%), Sparse vegetation (0.8 ha, 0.00%)"
+      },
+      "elevation": {
+        "elevation_class": "Lowland (29,744.4 ha, 49.96%).",
+        "number_of": 1
+      },
+      "land_cover": [
+        {
+          "area_ha": "23,997.3",
+          "area_pct": "40.31",
+          "lc_class": "Other land with tree cover",
+          "lc_icon": "tree-cover.svg"
+        },
+        {
+          "area_ha": "3,711.8",
+          "area_pct": "6.23",
+          "lc_class": "Natural forest",
+          "lc_icon": "natural-forest.svg"
+        },
+        {
+          "area_ha": "1,274.2",
+          "area_pct": "2.14",
+          "lc_class": "Built-up",
+          "lc_icon": "built-up.svg"
+        },
+        {
+          "area_ha": "592.9",
+          "area_pct": "1.00",
+          "lc_class": "Short vegetation",
+          "lc_icon": "short-vegetation.svg"
+        },
+        {
+          "area_ha": "148.7",
+          "area_pct": "0.25",
+          "lc_class": "Surface water",
+          "lc_icon": "surface-water.svg"
+        },
+        {
+          "area_ha": "9.7",
+          "area_pct": "0.02",
+          "lc_class": "Tree plantation",
+          "lc_icon": "plantation.svg"
+        },
+        {
+          "area_ha": "6.5",
+          "area_pct": "0.01",
+          "lc_class": "Cropland",
+          "lc_icon": "cropland.svg"
+        },
+        {
+          "area_ha": "3.2",
+          "area_pct": "0.01",
+          "lc_class": "Sparse vegetation",
+          "lc_icon": "sparse-vegetation.svg"
+        }
+      ],
+      "peatland_mangrove": {
+        "mangrove": 0.0,
+        "peatland": 0.0
+      }
+    }
+  }
+}

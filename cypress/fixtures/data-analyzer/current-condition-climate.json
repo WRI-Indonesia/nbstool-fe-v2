@@ -1,0 +1,35 @@
+{
+  "result": {
+    "climate": {
+      "burned_area": {
+        "burn_area": 0.0,
+        "graph_data": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      },
+      "carbon_storage": {
+        "aboveground_percent": "57.42",
+        "belowground_percent": "15.50",
+        "carbon_storage": "8.266 MtCO<sub>2</sub>e",
+        "carbon_storage_plain": "8,266,334.15",
+        "soil_number": "2,238,095.00",
+        "soil_percent": "27.07"
+      },
+      "precipitation": {
+        "graph_data": [
+          267.4, 250.6, 282.3, 264.1, 211.0, 151.2, 116.4, 100.0, 142.7, 167.3,
+          256.0, 315.1
+        ],
+        "max": "2,581.0",
+        "mean": "2,524.1",
+        "min": "2,468.0"
+      },
+      "temperature": {
+        "graph_data": [
+          27.0, 27.2, 27.4, 27.6, 27.8, 27.5, 27.1, 27.2, 27.5, 27.6, 27.5, 27.2
+        ],
+        "max": "27.5",
+        "mean": "27.4",
+        "min": "27.1"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "result": {
+    "nature": {
+      "flii": {
+        "index": "3.5",
+        "integrity": "Low Integrity"
+      },
+      "kba": {},
+      "richness": {
+        "desc": "The selected area is home to 20 species of flora, including 19 endangered trees.",
+        "endangered": 18.533333333333335,
+        "species": 20.0
+      },
+      "wildlife": {
+        "amphibi": 0,
+        "bird": 20,
+        "mammal": 22,
+        "marine_fish": 1,
+        "reptile": 3,
+        "sum_all": 46
+      }
+    }
+  }
+}

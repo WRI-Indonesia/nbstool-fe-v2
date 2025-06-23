@@ -1,0 +1,429 @@
+@import "node_modules/bootstrap/scss/functions";
+@import "node_modules/bootstrap/scss/variables";
+@import "node_modules/bootstrap/scss/mixins";
+
+/*
+* ⬇ BORDER RADIUS SECTION ⬇ ⬇ BORDER RADIUS SECTION ⬇
+* ⬇ BORDER RADIUS SECTION ⬇ ⬇ BORDER RADIUS SECTION ⬇
+* ⬇ BORDER RADIUS SECTION ⬇ ⬇ BORDER RADIUS SECTION ⬇
+*/
+
+.rounded-bottom-1 {
+  border-bottom-left-radius: var(--bs-border-radius) !important;
+  border-bottom-right-radius: var(--bs-border-radius) !important;
+}
+.rounded-bottom-2 {
+  border-bottom-left-radius: var(--bs-border-radius-sm) !important;
+  border-bottom-right-radius: var(--bs-border-radius-sm) !important;
+}
+.rounded-bottom-3 {
+  border-bottom-left-radius: var(--bs-border-radius-lg) !important;
+  border-bottom-right-radius: var(--bs-border-radius-lg) !important;
+}
+.rounded-bottom-4 {
+  border-bottom-left-radius: var(--bs-border-radius-xl) !important;
+  border-bottom-right-radius: var(--bs-border-radius-xl) !important;
+}
+.rounded-bottom-5 {
+  border-bottom-left-radius: var(--bs-border-radius-2xl) !important;
+  border-bottom-right-radius: var(--bs-border-radius-2xl) !important;
+}
+
+.rounded-top-1 {
+  border-top-left-radius: var(--bs-border-radius) !important;
+  border-top-right-radius: var(--bs-border-radius) !important;
+}
+.rounded-top-2 {
+  border-top-left-radius: var(--bs-border-radius-sm) !important;
+  border-top-right-radius: var(--bs-border-radius-sm) !important;
+}
+.rounded-top-3 {
+  border-top-left-radius: var(--bs-border-radius-lg) !important;
+  border-top-right-radius: var(--bs-border-radius-lg) !important;
+}
+.rounded-top-4 {
+  border-top-left-radius: var(--bs-border-radius-xl) !important;
+  border-top-right-radius: var(--bs-border-radius-xl) !important;
+}
+.rounded-top-5 {
+  border-top-left-radius: var(--bs-border-radius-2xl) !important;
+  border-top-right-radius: var(--bs-border-radius-2xl) !important;
+}
+
+/*
+* ⬇ GAP MARGIN PADDING SECTION ⬇ ⬇ GAP MARGIN PADDING SECTION ⬇
+* ⬇ GAP MARGIN PADDING SECTION ⬇ ⬇ GAP MARGIN PADDING SECTION ⬇
+* ⬇ GAP MARGIN PADDING SECTION ⬇ ⬇ GAP MARGIN PADDING SECTION ⬇
+*/
+
+$margin-padding: (
+  "0": 0,
+  "1": $spacer * 0.25,
+  "2": $spacer * 0.5,
+  "3": $spacer,
+  "4": $spacer * 1.5,
+  "4-5": $spacer * 2.25,
+  "5": $spacer * 3,
+  "6": $spacer * 4.5,
+  "7": $spacer * 6,
+  "8": $spacer * 7.5,
+  "9": $spacer * 9,
+);
+
+@each $code, $size in $margin-padding {
+  .mb-#{$code} {
+    margin-bottom: $size;
+  }
+  .mt-#{$code} {
+    margin-top: $size;
+  }
+  .mr-#{$code} {
+    margin-right: $size;
+  }
+  .ml-#{$code} {
+    margin-left: $size;
+  }
+  .my-#{$code} {
+    margin-top: $size;
+    margin-bottom: $size;
+  }
+  .p-#{$code} {
+    padding: $size;
+  }
+  .pb-#{$code} {
+    padding-bottom: $size;
+  }
+  .pt-#{$code} {
+    padding-top: $size;
+  }
+  .py-#{$code} {
+    padding-top: $size !important;
+    padding-bottom: $size !important;
+  }
+  .px-#{$code} {
+    padding-left: $size;
+    padding-right: $size;
+  }
+  .pr-#{$code} {
+    padding-right: $size;
+  }
+  .pl-#{$code} {
+    padding-left: $size;
+  }
+  .gap-#{$code} {
+    gap: $size;
+  }
+
+  @media screen and (min-width: 992px) {
+    .mb-lg-#{$code} {
+      margin-bottom: $size;
+    }
+    .mt-lg-#{$code} {
+      margin-top: $size;
+    }
+    .my-lg-#{$code} {
+      margin-top: $size;
+      margin-bottom: $size;
+    }
+    .pb-lg-#{$code} {
+      padding-bottom: $size;
+    }
+    .pt-lg-#{$code} {
+      padding-top: $size;
+    }
+    .py-lg-#{$code} {
+      padding-top: $size;
+      padding-bottom: $size;
+    }
+    .gap-lg-#{$code} {
+      gap: $size;
+    }
+  }
+  @media screen and (min-width: 768px) {
+    .mb-md-#{$code} {
+      margin-bottom: $size;
+    }
+    .mt-md-#{$code} {
+      margin-top: $size;
+    }
+    .my-md-#{$code} {
+      margin-top: $size;
+      margin-bottom: $size;
+    }
+    .pb-md-#{$code} {
+      padding-bottom: $size;
+    }
+    .pt-md-#{$code} {
+      padding-top: $size;
+    }
+    .py-md-#{$code} {
+      padding-top: $size;
+      padding-bottom: $size;
+    }
+    .gap-md-#{$code} {
+      gap: $size;
+    }
+  }
+  @media screen and (min-width: 576px) {
+    .mb-sm-#{$code} {
+      margin-bottom: $size;
+    }
+    .mt-sm-#{$code} {
+      margin-top: $size;
+    }
+    .my-sm-#{$code} {
+      margin-top: $size;
+      margin-bottom: $size;
+    }
+    .pb-sm-#{$code} {
+      padding-bottom: $size;
+    }
+    .pt-sm-#{$code} {
+      padding-top: $size;
+    }
+    .py-sm-#{$code} {
+      padding-top: $size;
+      padding-bottom: $size;
+    }
+    .gap-sm-#{$code} {
+      gap: $size;
+    }
+  }
+  @media screen and (min-width: 380px) {
+    .mb-xs-#{$code} {
+      margin-bottom: $size;
+    }
+    .mt-xs-#{$code} {
+      margin-top: $size;
+    }
+    .my-xs-#{$code} {
+      margin-top: $size;
+      margin-bottom: $size;
+    }
+    .pb-xs-#{$code} {
+      padding-bottom: $size;
+    }
+    .pt-xs-#{$code} {
+      padding-top: $size;
+    }
+    .py-xs-#{$code} {
+      padding-top: $size;
+      padding-bottom: $size;
+    }
+    .gap-xs-#{$code} {
+      gap: $size;
+    }
+  }
+}
+
+/*
+* ⬇ WIDTH SECTION ⬇ ⬇ WIDTH SECTION ⬇ ⬇ WIDTH SECTION ⬇
+* ⬇ WIDTH SECTION ⬇ ⬇ WIDTH SECTION ⬇ ⬇ WIDTH SECTION ⬇
+* ⬇ WIDTH SECTION ⬇ ⬇ WIDTH SECTION ⬇ ⬇ WIDTH SECTION ⬇
+*/
+
+$width: (
+  "xl": 1400px !important,
+  "lg": 1200px !important,
+  "md": 992px !important,
+  "sm": 768px !important,
+  "xs": 576px !important,
+  "xxs": 420px !important,
+  "3xs": 300px !important,
+  "4xs": 160px !important,
+  "full": 100% !important,
+  "auto": auto !important,
+);
+@each $code, $size in $width {
+  @media screen and (min-width: 992px) {
+    .max-w-lg-#{$code} {
+      max-width: $size;
+    }
+    .w-lg-#{$code} {
+      width: $size;
+    }
+    .min-w-lg-#{$code} {
+      min-width: $size;
+    }
+  }
+  @media screen and (min-width: 768px) {
+    .max-w-md-#{$code} {
+      max-width: $size;
+    }
+    .w-md-#{$code} {
+      width: $size;
+    }
+    .min-w-md-#{$code} {
+      min-width: $size;
+    }
+  }
+  @media screen and (min-width: 576px) {
+    .max-w-sm-#{$code} {
+      max-width: $size;
+    }
+    .w-sm-#{$code} {
+      width: $size;
+    }
+    .min-w-sm-#{$code} {
+      min-width: $size;
+    }
+  }
+  @media screen and (min-width: 380px) {
+    .max-w-xs-#{$code} {
+      max-width: $size;
+    }
+    .w-xs-#{$code} {
+      width: $size;
+    }
+    .min-w-xs-#{$code} {
+      min-width: $size;
+    }
+  }
+  .max-w-#{$code} {
+    max-width: $size;
+  }
+  .w-#{$code} {
+    width: $size;
+  }
+  .min-w-#{$code} {
+    min-width: $size;
+  }
+}
+
+/*
+* ⬇ DEFAULT HEIGHT SECTION ⬇ ⬇ DEFAULT HEIGHT SECTION ⬇ ⬇ DEFAULT HEIGHT SECTION ⬇
+* ⬇ DEFAULT HEIGHT SECTION ⬇ ⬇ DEFAULT HEIGHT SECTION ⬇ ⬇ DEFAULT HEIGHT SECTION ⬇
+* ⬇ DEFAULT HEIGHT SECTION ⬇ ⬇ DEFAULT HEIGHT SECTION ⬇ ⬇ DEFAULT HEIGHT SECTION ⬇
+*/
+
+.h-lg-section,
+.h-md-section,
+.h-sm-section,
+.h-xs-section {
+  padding-top: $spacer * 1.5;
+  padding-bottom: $spacer * 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+@media screen and (min-height: 768px) {
+  .h-lg-section,
+  .h-md-section,
+  .h-sm-section,
+  .h-xs-section {
+    min-height: 768px !important;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .h-lg-section {
+    padding-top: $spacer * 3;
+    padding-bottom: $spacer * 3;
+    min-height: 0;
+  }
+}
+@media screen and (max-width: 768px) {
+  .h-md-section {
+    padding-top: $spacer * 3;
+    padding-bottom: $spacer * 3;
+    min-height: 0;
+  }
+}
+@media screen and (max-width: 576px) {
+  .h-sm-section {
+    padding-top: $spacer * 3;
+    padding-bottom: $spacer * 3;
+    min-height: 0;
+  }
+}
+@media screen and (max-width: 380px) {
+  .h-xs-section {
+    padding-top: $spacer * 3;
+    padding-bottom: $spacer * 3;
+    min-height: 0;
+  }
+}
+
+// border style
+.border-dashed {
+  border: dashed !important;
+}
+.border-dot-dashed {
+  border: dot-dash !important;
+}
+.border-dot {
+  border: dotted;
+}
+
+// interaction css class
+
+.darken-hover:hover {
+  filter: brightness(70%);
+}
+
+.darken-light {
+  filter: brightness(90%);
+}
+
+.darken-hover-light:hover,
+.darken-hover-light-force:hover {
+  filter: brightness(90%);
+}
+
+.lighten-hover:hover {
+  filter: brightness(130%);
+}
+
+.darken-light,
+.darken-hover,
+.darken-hover-light,
+.lighten-hover {
+  -webkit-transition: 0.15s -webkit-filter ease-in-out;
+  -moz-transition: 0.15s -moz-filter ease-in-out;
+  -ms-transition: 0.15s -ms-filter ease-in-out;
+  -o-transition: 0.15s -o-filter ease-in-out;
+  transition:
+    0.15s filter ease-in-out,
+    0.15s -webkit-filter ease-in-out;
+}
+
+.darken-hover-light-force {
+  -webkit-transition: 0.15s -webkit-filter ease-in-out !important;
+  -moz-transition: 0.15s -moz-filter ease-in-out !important;
+  -ms-transition: 0.15s -ms-filter ease-in-out !important;
+  -o-transition: 0.15s -o-filter ease-in-out !important;
+  transition:
+    0.15s filter ease-in-out,
+    0.15s -webkit-filter ease-in-out !important;
+}
+
+.pointer:hover {
+  cursor: pointer;
+}
+
+.cursor-default:hover {
+  cursor: default;
+}
+
+.lh-120 {
+  line-height: 120%;
+}
+
+.lh-140 {
+  line-height: 140%;
+}
+
+.lh-145 {
+  line-height: 145%;
+}
+
+.lh-150 {
+  line-height: 150%;
+}
+
+.col-20p {
+  flex: 0 0 auto;
+  width: 20% !important;
+}

@@ -1,0 +1,187 @@
+$neutral-100: #f7f9fc;
+$neutral-200: #edf0f7;
+$neutral-300: #e2e7f0;
+$neutral-400: #cbd2e0;
+$neutral-500: #a0abc0;
+$neutral-600: #717d96;
+$neutral-700: #4a5468;
+$neutral-800: #2d3648;
+$neutral-900: #1a202c;
+$neutral-1000: #111729;
+
+$green-lighter: #f0fff3;
+$green-secondary: #9cc02b;
+$green-primary-lighter: #379885;
+$green-primary: #077f68;
+$green-darker: #04473a;
+$green-darker-25: rgba(4, 71, 58, 0.25);
+$green-darker-50: rgba(4, 71, 58, 0.5);
+$green-darker-75: rgba(4, 71, 58, 0.75);
+
+$blue-lighter: #e5f4ff;
+$blue-secondary: #1da3dc;
+$blue-primary: #1675b7;
+$blue-darker: #0a436b;
+
+$orange-lighter: #fcf3e8;
+$orange-secondary: #f3c275;
+$orange-primary: #f3912a;
+$orange-primary-darker: #eb6209;
+$orange-primary-25: rgba(243, 145, 42, 0.25);
+$orange-primary-50: rgba(243, 145, 42, 0.5);
+$orange-primary-75: rgba(243, 145, 42, 0.75);
+$orange-darker: #814f31;
+
+$white-25: rgba(255, 255, 255, 0.25);
+$white-50: rgba(255, 255, 255, 0.5);
+$white-75: rgba(255, 255, 255, 0.75);
+
+$tertiary-100: rgba(253, 233, 212, 1);
+$tertiary-300: rgba(248, 189, 127, 1);
+$tertiary-500: rgba(243, 145, 42, 1);
+$tertiary-600: rgba(194, 116, 34, 1);
+$tertiary-700: rgba(146, 87, 25, 1);
+$tertiary-800: rgba(97, 58, 17, 1);
+
+$primary-50: rgba(240, 255, 253, 1);
+$primary-500: rgba(7, 127, 104, 1);
+$primary-600: rgba(6, 102, 83, 1);
+$primary-700: rgba(4, 76, 62, 1);
+$primary-800: rgba(3, 51, 42, 1);
+
+$secondary-200: rgba(162, 200, 226, 1);
+$secondary-300: rgba(115, 172, 212, 1);
+$secondary-400: rgba(69, 145, 197, 1);
+$secondary-500: rgba(22, 117, 183, 1);
+$secondary-600: #125e92;
+$secondary-700: rgba(13, 70, 110, 1);
+$secondary-800: rgba(9, 47, 73, 1);
+
+$error-100: rgba(255, 244, 244, 1);
+$error-300: rgba(219, 34, 34, 1);
+$error-400: rgba(172, 26, 19, 1);
+$error-500: rgba(88, 33, 30, 1);
+
+$warning-50: #fffef4;
+$warning-400: #c2b015;
+$warning-500: #746900;
+
+$success-400: #44926a;
+
+$red-secondary: rgba(238, 126, 160, 1);
+
+$stroke-light-base: #eaebf0;
+
+$bg-light-base-main: #ffffff;
+
+$text-light-primary: #0a77ff;
+$text-light-base-main: #252525;
+$text-light-base-second: #68727d;
+$text-light-on-color: #ffffff;
+
+$social-green: #129285;
+$social-cyan: #73d4ca;
+$social-denim-blue: #8797ff;
+$social-royal-blue: #33429e;
+$social-light-blue: #ecf7ff;
+$social-dark-brown: #9c471d;
+$social-light-brown: #7d3e1f;
+$social-orange: #ff925c;
+$social-dark-yellow: #e2cb04;
+$social-purple: #6e81ff;
+
+/*
+*
+* ⬇ SENSITIVE CODE SENSITIVE CODE SENSITIVE CODE ⬇
+* ⬇ SENSITIVE CODE SENSITIVE CODE SENSITIVE CODE ⬇
+* ⬇ SENSITIVE CODE SENSITIVE CODE SENSITIVE CODE ⬇
+* ⬇ SENSITIVE CODE SENSITIVE CODE SENSITIVE CODE ⬇
+*
+*/
+
+@import "node_modules/bootstrap/scss/functions";
+@import "node_modules/bootstrap/scss/variables";
+@import "node_modules/bootstrap/scss/mixins";
+
+$theme-colors: map-merge(
+  $theme-colors,
+  (
+    "neutral-100": $neutral-100,
+    "neutral-200": $neutral-200,
+    "neutral-300": $neutral-300,
+    "neutral-400": $neutral-400,
+    "neutral-500": $neutral-500,
+    "neutral-600": $neutral-600,
+    "neutral-700": $neutral-700,
+    "neutral-800": $neutral-800,
+    "neutral-900": $neutral-900,
+    "neutral-1000": $neutral-1000,
+    "green-lighter": $green-lighter,
+    "green-secondary": $green-secondary,
+    "green-primary-lighter": $green-primary-lighter,
+    "green-primary": $green-primary,
+    "green-darker": $green-darker,
+    "green-darker-25": $green-darker-25,
+    "green-darker-50": $green-darker-50,
+    "green-darker-75": $green-darker-75,
+    "blue-lighter": $blue-lighter,
+    "blue-secondary": $blue-secondary,
+    "blue-primary": $blue-primary,
+    "blue-darker": $blue-darker,
+    "orange-lighter": $orange-lighter,
+    "orange-secondary": $orange-secondary,
+    "orange-primary": $orange-primary,
+    "orange-primary-darker": $orange-primary-darker,
+    "orange-primary-25": $orange-primary-25,
+    "orange-primary-50": $orange-primary-50,
+    "orange-primary-75": $orange-primary-75,
+    "orange-darker": $orange-darker,
+    "white-25": $white-25,
+    "white-50": $white-50,
+    "white-75": $white-75,
+    "white-0": rgba(255, 255, 255, 0),
+    "black": black,
+    "tertiary-100": $tertiary-100,
+    "tertiary-300": $tertiary-300,
+    "tertiary-500": $tertiary-500,
+    "tertiary-600": $tertiary-600,
+    "tertiary-700": $tertiary-700,
+    "tertiary-800": $tertiary-800,
+    "primary-50": $primary-50,
+    "primary-500": $primary-500,
+    "primary-600": $primary-600,
+    "primary-700": $primary-700,
+    "primary-800": $primary-800,
+    "secondary-200": $secondary-200,
+    "secondary-300": $secondary-300,
+    "secondary-400": $secondary-400,
+    "secondary-500": $secondary-500,
+    "secondary-600": $secondary-600,
+    "secondary-700": $secondary-700,
+    "secondary-800": $secondary-800,
+    "error-100": $error-100,
+    "error-300": $error-300,
+    "error-400": $error-400,
+    "error-500": $error-500,
+    "warning-50": $warning-50,
+    "warning-400": $warning-400,
+    "warning-500": $warning-500,
+    "success-400": $success-400,
+    "red-secondary": $red-secondary,
+    "bg-light-base-main": $bg-light-base-main,
+    "text-light-primary": $text-light-primary,
+    "text-light-base-main": $text-light-base-main,
+    "text-light-base-second": $text-light-base-second,
+    "text-light-on-color": $text-light-on-color,
+    "social-green": $social-green,
+    "social-cyan": $social-cyan,
+    "social-denim-blue": $social-denim-blue,
+    "social-royal-blue": $social-royal-blue,
+    "social-light-blue": $social-light-blue,
+    "social-dark-brown": $social-dark-brown,
+    "social-light-brown": $social-light-brown,
+    "social-orange": $social-orange,
+    "social-dark-yellow": $social-dark-yellow,
+    "social-purple": $social-purple,
+  )
+);

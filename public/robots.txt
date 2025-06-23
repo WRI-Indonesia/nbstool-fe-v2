@@ -1,0 +1,9 @@
+User-agent: *
+
+Disallow: /assets
+
+Disallow: /sample
+
+Disallow: /project-management
+
+Allow: /

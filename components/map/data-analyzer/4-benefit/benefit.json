@@ -1,0 +1,40 @@
+{
+  "avoided_deforestation": {
+    "forest_cover_2010_ha": 52117.261977343,
+    "forest_cover_2020_ha": 48815.13569547182,
+    "annual_deforestation_rate": -0.006545579536074752,
+    "projected deforestation_from_2020_to": 2070,
+    "proj_deforestation_ha": "13,663.0",
+    "proj_forest_cover_ha": "35,152.1"
+  },
+  "eligibility_area": {
+    "total_aoi_area_ha": "132,043.2",
+    "eligible_avdef_ha": "13,663.0",
+    "eligible_avdef_pct": "10.3",
+    "eligible_ecosystem_restoration_pct": "7.9",
+    "eligible_ecosystem_restoration_ha": "10,469.3",
+    "non_eligible_project_area_ha": "107,910.9",
+    "non_eligible_project_area_pct": "81.7"
+  },
+  "res_potential_avoided_carbon_emision": {
+    "total_co2eq": "5,966,780.9",
+    "project_duration": "50",
+    "peat_decomposition": "17,150.4",
+    "ADP_area": "1143.36"
+  },
+  "res_carbon_acummulation": {
+    "carbon_sequestered": "611,469.3",
+    "carbon_sequestered_total": "18,344,079.9",
+    "project_duration": "50"
+  },
+  "res_potential_carbon_sequestration": {
+    "peat_rewet_footprint_area": "450.3",
+    "total_emission_from_drained": "1,839,352.9",
+    "proj_duration": "50"
+  },
+  "res_annual_water_yield": {
+    "wyield_perc_change": "5.7",
+    "av_ero_perc_change": "3.1",
+    "project_duration": "50"
+  }
+}

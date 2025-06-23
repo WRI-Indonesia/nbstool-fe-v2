@@ -1,0 +1,91 @@
+@import "_colors";
+@import "_font";
+
+.ol-zoom {
+  left: unset;
+  right: 12px;
+  top: 88px;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.5rem !important;
+  padding: 0.5rem !important;
+  // padding-top: 3rem !important;
+  background-color: rgba(0, 0, 0, 0.2);
+
+  .ol-zoom-out {
+    border-bottom-left-radius: 0.5rem !important;
+    border-bottom-right-radius: 0.5rem !important;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+
+  .ol-zoom-in {
+    border-top-left-radius: 0.5rem !important;
+    border-top-right-radius: 0.5rem !important;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.ol-control button {
+  width: 35px;
+  height: 35px;
+  background-color: black;
+  color: white;
+  border: 1px solid $neutral-600;
+}
+
+.ol-control button:hover {
+  background-color: #262626;
+  transition: background-color 0.3s;
+  color: lightgrey;
+}
+
+.ol-control button:focus {
+  color: white;
+}
+
+.ol-attribution {
+  position: absolute;
+  left: 107px;
+  right: unset;
+  bottom: 8px;
+
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    font-size: $font-size-8;
+  }
+
+  a {
+    color: $green-darker;
+    font-family: "PoppinsSemiBold", sans-serif;
+  }
+
+  button {
+    display: none;
+  }
+}
+
+.ol-rotate-reset {
+  display: none;
+}
+
+.ol-attribution:not(.ol-collapsed) {
+  background-color: transparent;
+  position: absolute;
+  left: 107px;
+  right: unset;
+  bottom: 8px;
+}
+
+.ol-scale-bar {
+  position: absolute;
+  left: 107px;
+  right: unset;
+  bottom: 4rem;
+}

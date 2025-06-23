@@ -1,0 +1,19 @@
+<svg width="81" height="71" viewBox="0 0 81 71" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_b_6162_71518)">
+<path d="M9.6223 25.306L43.9273 8.49336C45.986 7.48437 48.4657 7.9824 49.9752 9.70807L72.9133 35.9307C75.2469 38.5984 74.1934 42.7759 70.8739 44.0181L13.6309 65.4386C10.3165 66.6789 6.7832 64.2285 6.7832 60.6896V29.8592C6.7832 27.924 7.88463 26.1576 9.6223 25.306Z" fill="white" fill-opacity="0.59"/>
+<path d="M9.6223 25.306L43.9273 8.49336C45.986 7.48437 48.4657 7.9824 49.9752 9.70807L72.9133 35.9307C75.2469 38.5984 74.1934 42.7759 70.8739 44.0181L13.6309 65.4386C10.3165 66.6789 6.7832 64.2285 6.7832 60.6896V29.8592C6.7832 27.924 7.88463 26.1576 9.6223 25.306Z" stroke="#077F68" stroke-width="3.04442"/>
+</g>
+<path id="testFill" d="M78 14.5059H71.6627V21H68.3373V14.5059H62V11.4941H68.3373V5H71.6627V11.4941H78V14.5059Z" fill="#04473A"/>
+<circle cx="49.1113" cy="7.37302" r="4.89523" fill="white" stroke="#077F68" stroke-width="3.04442"/>
+<circle cx="7.37302" cy="25.4609" r="4.89523" fill="white" stroke="#077F68" stroke-width="3.04442"/>
+<circle cx="7.37302" cy="64.414" r="4.89523" fill="white" stroke="#077F68" stroke-width="3.04442"/>
+<circle cx="74.1562" cy="40.7636" r="4.89523" fill="white" stroke="#077F68" stroke-width="3.04442"/>
+<defs>
+<filter id="filter0_b_6162_71518" x="-1.66867" y="-0.477023" width="84.2905" height="74.6957" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImageFix" stdDeviation="3.4652"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_6162_71518"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_6162_71518" result="shape"/>
+</filter>
+</defs>
+</svg>

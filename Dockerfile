@@ -1,0 +1,15 @@
+# Dockerfile
+FROM node:20.18.0
+COPY . /app
+WORKDIR /app
+
+ARG API_URL
+ARG API_URL_LAYER
+ARG CMS_KEY
+ARG CMS_VALUE
+ARG CMS_PASSWORD
+
+RUN npm install && API_URL=$API_URL API_URL_LAYER=$API_URL_LAYER CMS_KEY=$CMS_KEY CMS_VALUE=$CMS_VALUE CMS_PASSWORD=$CMS_PASSWORD npm run build
+
+RUN chmod +x /app/entrypoint.sh
+ENTRYPOINT ["/app/entrypoint.sh"]
