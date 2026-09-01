@@ -1,7 +1,4 @@
 import { defineNuxtConfig } from "nuxt/config";
-import ckeditor5 from "@ckeditor/vite-plugin-ckeditor5";
-
-const larkTheme = require.resolve("@ckeditor/ckeditor5-theme-lark");
 
 export default defineNuxtConfig({
   routeRules: {
@@ -23,13 +20,19 @@ export default defineNuxtConfig({
     "@nuxt/image",
     "dayjs-nuxt",
     "nuxt-vitalizer",
+    // "@nuxtjs/gtm",
+    "@zadigetvoltaire/nuxt-gtm",
+    "nuxt-module-hotjar",
   ],
   vitalizer: {
     disableStylesheets: "entry",
     disablePrefetchLinks: true,
   },
   gtag: {
-    id: "G-0RFHR76JK7",
+    id: process.env.GA_KEY || "G-0RFHR76JK7",
+  },
+  gtm: {
+    id: process.env.GTM_KEY || "GTM-WZWTT7T8",
   },
   i18n: {
     vueI18n: "./i18n.config.ts",
@@ -82,12 +85,12 @@ export default defineNuxtConfig({
   svgo: {
     componentPrefix: "nbs-icon",
   },
-  vite: {
-    plugins: [
-      ckeditor5({
-        theme: larkTheme,
-      }),
-    ],
+  hotjar: {
+    hotjarId: process.env.HOTJAR_ID || "6503147",
+    scriptVersion: 6,
+
+    // optionally you can turn on debug mode for development
+    debug: Boolean(process.env.HOTJAR_DEBUG),
   },
   build: {
     rollupOptions: {

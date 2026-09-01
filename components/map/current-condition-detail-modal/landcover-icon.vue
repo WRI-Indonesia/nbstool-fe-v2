@@ -41,7 +41,7 @@ export default defineNuxtComponent({
 
 <style lang="scss" scoped>
 .land-cover-icon {
-  width: 30px;
-  height: 30px;
+  width: 80px;
+  height: 80px;
 }
 </style>

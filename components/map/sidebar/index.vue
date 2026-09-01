@@ -4,7 +4,7 @@ export default defineNuxtComponent({});
 
 <template>
   <div
-    class="h-100 d-flex flex-column justify-content-between gap-3 bg-green-primary-lighter shadow"
+    class="h-100 d-flex flex-column justify-content-between gap-3 bg-green-primary-lighter"
     style="padding-top: 72px; padding-bottom: 12px"
   >
     <MapSidebarLayer />

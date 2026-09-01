@@ -35,7 +35,7 @@ steps:
     '-c',
     'gcloud compute instance-templates create-with-container {environment}-fe-nbs-frontend-{uuid}
     --container-image gcr.io/$PROJECT_ID/{environment}-nbs-frontend:{environment}
-    --region asia-southeast1 --machine-type e2-medium
+    --region asia-southeast1 --machine-type c2d-highcpu-2
     --boot-disk-type pd-balanced --boot-disk-size 60GB
     --tags http-server,https-server,lb-health-check
     --shielded-integrity-monitoring --shielded-vtpm

@@ -93,6 +93,48 @@ body {
     opacity: 1;
   }
 }
+
+.animate {
+  animation-duration: 0.3s;
+  animation-delay: 0s;
+  animation-name: animate-fade;
+  animation-timing-function: cubic-bezier(0.26, 0.53, 0.74, 1);
+  animation-fill-mode: backwards;
+}
+
+.animate.slide {
+  animation-name: animate-slide;
+}
+
+@keyframes animate-slide {
+  0% {
+    opacity: 0;
+    transform: translate(-200px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+.animate.slide-exit {
+  animation-name: animate-slide-exit;
+  opacity: 0;
+  animation-timing-function: cubic-bezier(0.26, 0.43, 0.6, 1);
+  display: none;
+}
+
+@keyframes animate-slide-exit {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-200px, 0);
+  }
+}
+
 .text-ellipsis-3-line {
   display: -webkit-box;
   -webkit-line-clamp: 3;

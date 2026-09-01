@@ -13,11 +13,11 @@ import {
   currentLayerProvider,
   mapProvider,
   polygonProvider,
-  stageProvider,
+  // stageProvider,
   TCurrentLayerProvider,
   TMapProvider,
   TPolygonProvider,
-  TStageProvider,
+  // TStageProvider,
   TVectorLayerProvider,
   vectorLayerProvider,
 } from "~/components/map/provider";
@@ -36,7 +36,7 @@ const style = new Style({
 export default defineNuxtComponent({
   setup() {
     const injectedMap = inject<TMapProvider>(mapProvider);
-    const injectedStage = inject<TStageProvider>(stageProvider);
+    // const injectedStage = inject<TStageProvider>(stageProvider);
     const injectedVectorLayer =
       inject<TVectorLayerProvider>(vectorLayerProvider);
     const injectedPolygon = inject<TPolygonProvider>(polygonProvider);
@@ -48,7 +48,7 @@ export default defineNuxtComponent({
     return {
       injectedPolygon,
       injectedMap,
-      injectedStage,
+      // injectedStage,
       injectedVectorLayer,
       injectedCurrentLayer,
       apiUrl: config.public.apiUrl,
@@ -239,7 +239,7 @@ export default defineNuxtComponent({
 </script>
 
 <template>
-  <div v-if="isLoading" class="all-center flex-column gap-3">
+  <div v-if="isLoading" class="all-center flex-column gap-3 pt-4">
     <div
       class="spinner-border m-2 text-green-secondary"
       style="height: 3.5rem; width: 3.5rem"
@@ -249,33 +249,46 @@ export default defineNuxtComponent({
     </div>
     <h6 class="fs-7">{{ $t("dataAnalyzer.analyzing.A1") }}</h6>
   </div>
+
   <div
     v-else
-    class="bg-green-lighter border-dashed border-green-primary rounded-3 py-2 px-3"
+    class="d-flex flex-column gap-4 p-3 border-1 border-green-primary border-dashed bg-green-lighter rounded-1"
   >
-    <div class="d-flex gap-3 align-items-center mb-3">
-      <NbsIconMapUploadShp class="upload-shp-icon" filled />
-      <div class="flex-1 mb-1">
-        <p class="fs-6 fw-bold mb-1">{{ $t("dataAnalyzer.uploadShp.US1") }}</p>
-        <p class="fs-9 text-neutral-600">
+    <div class="d-flex flex-row gap-4 align-items-center">
+      <div>
+        <NbsIconMapUploadShp
+          class="upload-shp-icon"
+          filled
+          style="height: 64px; width: 64px"
+        />
+      </div>
+      <div class="d-flex flex-column gap-2">
+        <p class="fs-7 fw-semibold text-neutral-800 lh-120">
+          {{ $t("dataAnalyzer.uploadShp.US1") }}
+        </p>
+        <p class="fs-9 fw-medium text-neutral-600 lh-145">
           {{ $t("dataAnalyzer.uploadShp.US2") }}
         </p>
       </div>
     </div>
+
     <div
       v-if="errMsg"
-      class="bg-error-100 rounded-3 p-3 all-center flex-column text-center"
+      class="bg-error-100 border border-1 border-error-300 rounded-3 p-3 all-center flex-column text-center"
     >
       <NbsIconMapTriangleWarning filled class="fs-2 mb-3 text-error-500" />
       <h6 class="text-error-400">Ouch</h6>
       <p class="fs-9 mb-3 fw-light text-error-300">{{ errMsg }}</p>
     </div>
+
     <label
       for="files"
       class="pointer btn btn-sm btn-green-primary rounded-pill w-100"
       :class="!!injectedPolygon?.get() ? 'disabled' : ''"
     >
-      {{ $t("dataAnalyzer.uploadShp.US3") }}
+      <!-- UNUSED COPY -->
+      <!-- {{ $t("dataAnalyzer.uploadShp.US3") }} -->
+      {{ $t("interactiveMap.U1") }}
     </label>
     <input
       id="files"

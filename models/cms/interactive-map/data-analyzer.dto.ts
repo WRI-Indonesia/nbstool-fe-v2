@@ -153,6 +153,7 @@ interface DataAnalyzerDto {
     SI47: string;
     SI48: string;
     SI49: string;
+    SI50: string;
     N1: string;
     N2: string;
     N3: string;
@@ -170,6 +171,7 @@ interface DataAnalyzerDto {
     N15: string;
     N16: string;
     // N17: string;
+    N18: string;
     C1: string;
     C2: string;
     C3: string;
@@ -182,6 +184,7 @@ interface DataAnalyzerDto {
     C10: string;
     C11: string;
     C12: string;
+    C13: string;
     P1: string;
     P2: string;
     P3: string;

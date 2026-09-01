@@ -14,6 +14,8 @@ import {
   type TSiteInformationProvider,
 } from "~/components/map/provider";
 
+import type { PeopleGeneralDto } from "~/components/map/data-analyzer/3-current-condition/people";
+
 export default defineNuxtComponent({
   setup() {
     const injectedStage = inject<TStageProvider>(stageProvider);
@@ -73,62 +75,82 @@ export default defineNuxtComponent({
 <template>
   <section
     id="data-analyzer-modal"
-    :class="injectedIsShowDataAnalyzer?.get() ? '' : 'd-none'"
-    class="w-xxs fade-transition"
+    class="animate"
+    :class="
+      injectedIsShowDataAnalyzer?.get() ? 'slide d-flex flex-row' : 'slide-exit'
+    "
   >
-    <div
-      class="rounded-top-3 bg-green-darker text-white border-0 fw-bold p-3 d-flex justify-content-between align-items-center"
-    >
-      <div>{{ $t("interactiveMap.O1") }}</div>
-      <Icon
-        name="material-symbols:close-rounded"
-        class="fs-5 darken-hover"
-        role="button"
-        @click="injectedIsShowDataAnalyzer?.set(false)"
-      />
-    </div>
-    <div
-      v-if="currentStage >= 3"
-      class="d-flex bg-green-darker"
-      style="gap: 2px"
-    >
-      <button
-        class="btn border-0 flex-1 fs-8 p-2 fw-bold rounded-0"
-        :class="currentStage === 3 ? 'bg-white' : 'bg-neutral-200'"
-        @click="injectedStage?.set(3)"
+    <div class="">
+      <div
+        class="bg-green-darker text-white fw-bold p-3 d-flex justify-content-between align-items-center border-start-1 border-white"
+        style="height: 46px"
       >
-        {{ $t("dataAnalyzer.currentCondition.O1") }}
-      </button>
-      <button
-        :disabled="!isShowBenefit"
-        class="btn border-0 flex-1 fs-8 p-2 fw-bold rounded-0"
-        :class="currentStage > 3 ? 'bg-white' : 'bg-neutral-200'"
-        @click="injectedStage?.set(4)"
+        <div>{{ $t("interactiveMap.O1") }}</div>
+      </div>
+      <!-- <div
+        v-if="currentStage >= 3"
+        class="d-flex bg-green-darker"
+        style="gap: 2px"
       >
-        {{ $t("dataAnalyzer.inputBenefit.O1") }}
-      </button>
-    </div>
-    <div
-      class="bg-white text-green-darker rounded-bottom-3 p-3 overflow-y-auto shadow-sm data-analyzer-max-height"
-    >
-      <MapDataAnalyzer1InitialPage
-        v-if="currentStage === 1"
-        :handle-draw-stage="handleDrawStage2"
-        :handle-upload-stage="handleUploadStage2"
-      />
-      <MapDataAnalyzer2ConfirmPolygon
-        v-if="currentStage === 2"
-        :condition="step2Condition"
-      />
-      <div v-if="currentStage >= 3">
-        <div :class="currentStage === 3 ? '' : 'd-none'">
-          <MapDataAnalyzer3CurrentCondition />
-        </div>
-        <div :class="currentStage > 3 ? '' : 'd-none'">
-          <MapDataAnalyzer4Benefit />
+        <button
+          class="btn border-0 flex-1 fs-8 p-2 fw-bold rounded-0"
+          :class="currentStage === 3 ? 'bg-white' : 'bg-neutral-200'"
+          @click="injectedStage?.set(3)"
+        >
+          {{ $t("dataAnalyzer.currentCondition.O1") }}
+        </button>
+        <button
+          :disabled="!isShowBenefit"
+          class="btn border-0 flex-1 fs-8 p-2 fw-bold rounded-0"
+          :class="currentStage > 3 ? 'bg-white' : 'bg-neutral-200'"
+          @click="injectedStage?.set(4)"
+        >
+          {{ $t("dataAnalyzer.inputBenefit.O1") }}
+        </button>
+      </div> -->
+      <!-- class="bg-white text-green-darker overflow-y-auto shadow-sm data-analyzer-max-height" -->
+      <div class="bg-white text-green-darker shadow-sm">
+        <MapDataAnalyzer1InitialPage
+          v-if="currentStage === 1"
+          style="width: 400px"
+          :handle-draw-stage="handleDrawStage2"
+          :handle-upload-stage="handleUploadStage2"
+        />
+        <MapDataAnalyzer2ConfirmPolygon
+          v-if="currentStage === 2"
+          style="width: 400px"
+          :condition="step2Condition"
+        />
+        <div v-if="currentStage >= 3" style="width: 1040px">
+          <div v-if="currentStage === 3">
+            <MapDataAnalyzer3CurrentCondition />
+          </div>
+          <div v-if="currentStage >= 4 && currentStage <= 5">
+            <MapDataAnalyzer4Benefit />
+          </div>
+          <div v-if="currentStage === 6">
+            <MapGenerateTemplate />
+          </div>
         </div>
       </div>
     </div>
+    <div
+      :class="injectedIsShowDataAnalyzer?.get() ? '' : 'd-none'"
+      class="d-flex flex-column justify-content-start"
+    >
+      <button
+        class="btn-neutral-600 rounded-end-3 border-0 px-0 shadow"
+        style="height: 46px"
+        type="button"
+        @click="
+          injectedIsShowDataAnalyzer?.set(!injectedIsShowDataAnalyzer?.get())
+        "
+      >
+        <Icon name="mdi:chevron-left" class="fs-5" />
+        <!-- :class="isExpand ? 'chevron' : 'rotate-chevron'" -->
+      </button>
+    </div>
+    <!-- style="width: 400px" -->
   </section>
 </template>
 

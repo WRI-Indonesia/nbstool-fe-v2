@@ -43,18 +43,20 @@ export default defineNuxtComponent({
       </div>
       <div class="all-center gap-2 mb-3">
         <div class="fs-6">{{ $t("home.supportFrom") }}</div>
-        <img
+        <NuxtImg
           src="https://scenecoalition.org/assets/about/supportedby/google.png"
           alt="google"
           width="250"
+          loading="lazy"
         />
       </div>
       <div class="all-center gap-2">
         <div class="fs-6">{{ $t("home.strategicAdvisor") }}</div>
-        <img
+        <NuxtImg
           src="https://scenecoalition.org/assets/about/strategic_advisor/bcg.png"
           alt="bcg"
           width="150"
+          loading="lazy"
         />
       </div>
     </div>

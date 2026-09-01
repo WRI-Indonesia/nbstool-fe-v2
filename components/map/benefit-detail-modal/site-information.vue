@@ -5,6 +5,8 @@ import TileLayer from "ol/layer/Tile";
 import { OSM } from "ol/source";
 import VectorLayer from "ol/layer/Vector";
 import { Polygon } from "ol/geom";
+import { Fill, Stroke, Style } from "ol/style";
+import { fromLonLat } from "ol/proj";
 
 import VectorSource from "ol/source/Vector";
 import { initLandFeaturesChart } from "~/components/map/benefit-detail-modal/land-features-chart";
@@ -61,6 +63,15 @@ export default defineNuxtComponent({
       source: new VectorSource<Polygon>({
         features: [polygonFeature],
       }),
+      style: new Style({
+        fill: new Fill({
+          color: "transparent",
+        }),
+        stroke: new Stroke({
+          color: "#3399CC",
+          width: 1.25,
+        }),
+      }),
     });
 
     const newMap = new Map({
@@ -68,7 +79,11 @@ export default defineNuxtComponent({
       target: "detail-map-target-benefit",
       controls: [],
       interactions: [],
-      view: new View({}),
+      view: new View({
+        center: fromLonLat([115, 6]),
+        zoom: 5,
+        constrainResolution: false,
+      }),
     });
 
     this.$data.detailMap = newMap;
@@ -92,8 +107,11 @@ export default defineNuxtComponent({
             eligibilityArea?.eligible_ecosystem_restoration_pct ?? 0,
           ),
         },
+        totalArea: String(eligibilityArea?.total_aoi_area_ha ?? 0),
       });
     }
+
+    this.initiateMap(this.injectedPolygon?.get() || undefined);
   },
   unmounted() {
     this.$data.landFeaturesChart?.destroy();
@@ -141,6 +159,7 @@ export default defineNuxtComponent({
               eligibilityArea?.eligible_ecosystem_restoration_pct ?? 0,
             ),
           },
+          totalArea: String(eligibilityArea?.total_aoi_area_ha ?? 0),
         });
       }
     },
@@ -169,7 +188,7 @@ export default defineNuxtComponent({
         this.$data.detailMap?.addLayer(vectorLayer);
         // zoom to polygon
         this.$data?.detailMap?.getView().fit(polygon.getExtent(), {
-          maxZoom: 12,
+          maxZoom: 10,
         });
       }
     },
@@ -178,73 +197,46 @@ export default defineNuxtComponent({
 </script>
 
 <template>
-  <section
-    id="benefitSiteInformationDetail"
-    :class="isModal ? 'px-md-4 px-3 py-5' : ''"
-  >
-    <div :class="isModal ? '' : 'd-none'">
+  <section id="benefitSiteInformationDetail">
+    <!-- :class="isModal ? 'px-md-4 px-3 py-5' : ''" -->
+    <!-- <div :class="isModal ? '' : 'd-none'">
       <h5 class="fw-bold text-neutral-900 text-center">
         {{ $t("dataAnalyzer.currentCondition.SI1") }}
       </h5>
       <hr class="border-2 mx-auto max-w-4xs w-100 opacity-100" />
-    </div>
-    <div class="row g-3">
-      <div class="col-md-4">
-        <div class="bg-green-primary rounded-3 p-2 h-100 w-100 shadow-sm">
-          <div
-            id="detail-map-target-benefit"
-            class="rounded-3 overflow-hidden w-100 h-100"
-            style="min-height: 250px"
-          ></div>
-        </div>
-      </div>
-      <div class="col-md-8">
+    </div> -->
+    <div
+      class="d-flex flex-row gap-3 border border-3 border-neutral-200 p-4 rounded-3 mt-2"
+    >
+      <div class="">
         <div
-          class="d-sm-flex gap-3 h-100 shadow-sm align-items-center bg-green-lighter rounded-4 p-3 border border-green-darker"
-        >
-          <div class="d-flex flex-column justify-content-center mb-sm-0 mb-3">
-            <div class="all-center">
-              <div id="initLandFeaturesChartDetail"></div>
-            </div>
-            <div class="d-flex gap-2 align-items-center fs-9">
-              <div
-                style="
-                  height: 10px;
-                  width: 10px;
-                  background-color: rgba(159, 160, 163, 1);
-                  margin-bottom: 1px;
-                "
-                class="rounded-circle shadow-sm"
-              ></div>
-              <div class="flex-1">{{ $t("dataAnalyzer.benefit.SI2") }}</div>
-            </div>
-            <div class="d-flex gap-2 align-items-center fs-9">
-              <div
-                style="height: 10px; width: 10px; margin-bottom: 1px"
-                class="rounded-circle bg-green-darker shadow-sm"
-              ></div>
-              <div class="flex-1">{{ $t("dataAnalyzer.benefit.SI3") }}</div>
-            </div>
-            <div class="d-flex gap-2 align-items-center fs-9">
-              <div
-                style="height: 10px; width: 10px; margin-bottom: 1px"
-                class="rounded-circle bg-green-primary shadow-sm"
-              ></div>
-              <div class="flex-1">{{ $t("dataAnalyzer.benefit.SI4") }}</div>
-            </div>
+          id="detail-map-target-benefit"
+          class="rounded-3 overflow-hidden shadow"
+          style="height: 180px; width: 180px"
+        ></div>
+      </div>
+      <div class="d-flex gap-3 h-100 align-items-center">
+        <div class="d-flex flex-column justify-content-center mb-sm-0 mb-3">
+          <div class="all-center">
+            <div
+              id="initLandFeaturesChartDetail"
+              style="height: 207px; width: 207px"
+            ></div>
           </div>
-          <div class="flex-1">
-            <h6 class="mb-1">
+        </div>
+        <div class="d-flex flex-column gap-3">
+          <div class="">
+            <h6 class="fs-6-5 mb-2">
               {{ $t("dataAnalyzer.benefitDetail.SI1") }}
-              <Popper placement="bottom">
+              <Popper placement="bottom-end">
                 <Icon
                   name="ph:info"
-                  style="margin-bottom: 2px"
+                  style="margin-bottom: 2px; width: 30px; height: 30px"
                   class="pointer"
                 />
                 <template #content>
                   <div
-                    class="bg-white border border-black rounded-3 border-1 p-3 popover-content fs-8 fw-light m-3 shadow-sm max-w-md"
+                    class="bg-white border border-black rounded-3 border-1 p-3 popover-content fs-8 fw-light m-3 shadow-sm max-w-xs"
                   >
                     {{ $t("dataAnalyzer.benefitDetail.SI3") }}
                   </div>
@@ -262,6 +254,34 @@ export default defineNuxtComponent({
                 })
               }}
             </p>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="d-flex gap-2 align-items-center fs-9">
+              <div
+                style="
+                  height: 16px;
+                  width: 16px;
+                  background-color: rgba(159, 160, 163, 1);
+                  margin-bottom: 1px;
+                "
+                class="rounded-2 shadow-sm"
+              ></div>
+              <div class="flex-1">{{ $t("dataAnalyzer.benefit.SI2") }}</div>
+            </div>
+            <div class="d-flex gap-2 align-items-center fs-9">
+              <div
+                style="height: 16px; width: 16px; margin-bottom: 1px"
+                class="rounded-2 bg-green-darker shadow-sm"
+              ></div>
+              <div class="flex-1">{{ $t("dataAnalyzer.benefit.SI3") }}</div>
+            </div>
+            <div class="d-flex gap-2 align-items-center fs-9">
+              <div
+                style="height: 16px; width: 16px; margin-bottom: 1px"
+                class="rounded-2 bg-green-primary shadow-sm"
+              ></div>
+              <div class="flex-1">{{ $t("dataAnalyzer.benefit.SI4") }}</div>
+            </div>
           </div>
         </div>
       </div>

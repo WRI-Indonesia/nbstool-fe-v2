@@ -83,6 +83,10 @@ $margin-padding: (
   .ml-#{$code} {
     margin-left: $size;
   }
+  .mx-#{$code} {
+    margin-left: $size;
+    margin-right: $size;
+  }
   .my-#{$code} {
     margin-top: $size;
     margin-bottom: $size;
@@ -108,10 +112,19 @@ $margin-padding: (
     padding-right: $size;
   }
   .pl-#{$code} {
-    padding-left: $size;
+    padding-left: $size !important;
   }
   .gap-#{$code} {
     gap: $size;
+  }
+  .g-#{$code} {
+    --bs-gutter: $size;
+  }
+  .gx-#{$code} {
+    --bs-gutter-x: $size;
+  }
+  .gy-#{$code} {
+    --bs-gutter-y: $size;
   }
 
   @media screen and (min-width: 992px) {
@@ -223,70 +236,70 @@ $margin-padding: (
 */
 
 $width: (
-  "xl": 1400px !important,
-  "lg": 1200px !important,
-  "md": 992px !important,
-  "sm": 768px !important,
-  "xs": 576px !important,
-  "xxs": 420px !important,
-  "3xs": 300px !important,
-  "4xs": 160px !important,
-  "full": 100% !important,
-  "auto": auto !important,
+  "xl": 1400px,
+  "lg": 1200px,
+  "md": 992px,
+  "sm": 768px,
+  "xs": 576px,
+  "xxs": 420px,
+  "3xs": 300px,
+  "4xs": 160px,
+  "full": 100%,
+  "auto": auto,
 );
 @each $code, $size in $width {
   @media screen and (min-width: 992px) {
     .max-w-lg-#{$code} {
-      max-width: $size;
+      max-width: $size !important;
     }
     .w-lg-#{$code} {
-      width: $size;
+      width: $size !important;
     }
     .min-w-lg-#{$code} {
-      min-width: $size;
+      min-width: $size !important;
     }
   }
   @media screen and (min-width: 768px) {
     .max-w-md-#{$code} {
-      max-width: $size;
+      max-width: $size !important;
     }
     .w-md-#{$code} {
-      width: $size;
+      width: $size !important;
     }
     .min-w-md-#{$code} {
-      min-width: $size;
+      min-width: $size !important;
     }
   }
   @media screen and (min-width: 576px) {
     .max-w-sm-#{$code} {
-      max-width: $size;
+      max-width: $size !important;
     }
     .w-sm-#{$code} {
-      width: $size;
+      width: $size !important;
     }
     .min-w-sm-#{$code} {
-      min-width: $size;
+      min-width: $size !important;
     }
   }
   @media screen and (min-width: 380px) {
     .max-w-xs-#{$code} {
-      max-width: $size;
+      max-width: $size !important;
     }
     .w-xs-#{$code} {
-      width: $size;
+      width: $size !important;
     }
     .min-w-xs-#{$code} {
-      min-width: $size;
+      min-width: $size !important;
     }
   }
   .max-w-#{$code} {
-    max-width: $size;
+    max-width: $size !important;
   }
   .w-#{$code} {
-    width: $size;
+    width: $size !important;
   }
   .min-w-#{$code} {
-    min-width: $size;
+    min-width: $size !important;
   }
 }
 

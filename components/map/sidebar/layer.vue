@@ -78,6 +78,8 @@ export default defineNuxtComponent({
         }, 200);
       } else {
         // open layer
+
+        this.injectedIsShowDataAnalyzer?.set(false);
         this.injectedCurrentLayer?.set(layer);
         this.injectedIsShowCurrentLayer?.set(true);
       }
@@ -214,7 +216,13 @@ export default defineNuxtComponent({
             : 'btn-green-primary'
         "
         @click="
-          injectedIsShowDataAnalyzer?.set(!injectedIsShowDataAnalyzer?.get())
+          () => {
+            injectedIsShowDataAnalyzer?.set(!injectedIsShowDataAnalyzer?.get());
+            injectedIsShowCurrentLayer?.set(false);
+            injectedCurrentLayer?.set(null);
+            // setTimeout(() => {
+            // }, 200);
+          }
         "
       >
         {{ $t("interactiveMap.O1") }}

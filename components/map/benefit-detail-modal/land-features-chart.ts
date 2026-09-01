@@ -4,10 +4,12 @@ interface LandFeaturesData {
   avoidanceDeforestation: { desc: string; value: number };
   ecosystemRestoration: { desc: string; value: number };
   total: { desc: string; value: number };
+  totalArea: string;
 }
 
 export const initLandFeaturesChart = (data: LandFeaturesData) => {
-  const { avoidanceDeforestation, ecosystemRestoration, total } = data;
+  const { avoidanceDeforestation, ecosystemRestoration, total, totalArea } =
+    data;
   // eslint-disable-next-line import/no-named-as-default-member
   return Highcharts.chart({
     accessibility: { enabled: false },
@@ -15,12 +17,19 @@ export const initLandFeaturesChart = (data: LandFeaturesData) => {
       renderTo: "initLandFeaturesChartDetail",
       type: "pie",
       backgroundColor: "transparent",
-      height: 140,
+      height: 207,
       margin: 0,
-      width: 140,
+      width: 207,
     },
     title: {
-      text: "",
+      text: `Total Area<br/><b>${totalArea} ha</b>`,
+      verticalAlign: "middle",
+      floating: true,
+      style: {
+        fontSize: "16px",
+        color: "#000000",
+        fontWeight: "400",
+      },
     },
     plotOptions: {
       pie: {

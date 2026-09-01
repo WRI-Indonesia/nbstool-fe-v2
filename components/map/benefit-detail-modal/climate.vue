@@ -66,33 +66,42 @@ export default defineNuxtComponent({
 </script>
 
 <template>
-  <div :class="isModal ? 'bg-neutral-100' : ''">
-    <div :class="isModal ? 'bg-climate text-black py-7' : 'd-none'">
+  <div :class="isModal ? '' : ''">
+    <!-- <div :class="isModal ? 'bg-climate text-black py-7' : 'd-none'">
       <NbsIconBenefitDetailSun style="height: 70px; width: 70px" />
       <h5 class="mt-2">{{ $t("dataAnalyzer.currentCondition.C1") }}</h5>
       <hr class="w-4xs opacity-75 mb-0" />
-    </div>
+    </div> -->
 
-    <div :class="isModal ? 'px-md-4 px-3 py-5' : ''">
+    <div :class="isModal ? '' : ''">
       <!-- SECTION 1 -->
-      <section v-if="isAvoided" class="bg-blue-lighter rounded-4 p-3 mb-4">
-        <h6 class="mb-3">
+      <section v-if="isAvoided" class="bg-blue-lighter rounded-4 p-4 mb-4">
+        <h6 class="fs-6-5 mb-3 pt-2">
           {{ $t("dataAnalyzer.benefit.C1") }}
-          <Popper placement="bottom">
-            <Icon name="ph:info" style="margin-bottom: 2px" class="pointer" />
+          <Popper placement="bottom-end">
+            <Icon
+              name="ph:info"
+              style="margin-bottom: 2px; width: 30px; height: 30px"
+              class="pointer"
+            />
             <template #content>
               <div
-                class="bg-white border border-black rounded-3 border-1 p-3 popover-content fs-8 fw-light m-3 shadow-sm max-w-md"
+                class="bg-white border border-black rounded-3 border-1 p-3 popover-content fs-8 fw-light m-3 shadow-sm max-w-xs"
               >
                 {{ $t("dataAnalyzer.benefitDetail.C8") }}
               </div>
             </template>
           </Popper>
         </h6>
-        <div class="rounded-3 bg-white p-3">
-          <div class="row g-3">
-            <div :class="false ? 'col-lg-7' : 'col-lg-12'">
-              <h1 class="mb-2">{{ benefitData.totalAvoidedCo2 }} ton</h1>
+        <div class="rounded-4 bg-white border border-3 border-neutral-200">
+          <div class="d-flex flex-row justify-content-between">
+            <div class="p-3">
+              <h1 class="mb-2 text-secondary-500">
+                {{ benefitData.totalAvoidedCo2 }} ton
+              </h1>
+              <p class="text-green-darker fs-7 fw-semibold mb-2">
+                of Carbon emission can be avoided
+              </p>
               <p class="fs-8 mb-2 text-green-darker">
                 {{
                   $t("dataAnalyzer.benefitDetail.C1", {
@@ -101,6 +110,28 @@ export default defineNuxtComponent({
                   })
                 }}
               </p>
+            </div>
+            <div class="d-flex flex-row gap-3">
+              <!-- <div class="py-3">
+                <div
+                  class="p-2 border border-3 border-neutral-300 rounded-3"
+                  style=""
+                >
+                  <p class="text-neutral-800 fs-6 fw-regular">
+                    UNREGISTERED COPY
+                    Additionally, the project could avoid [x] tonnes of CO2eq
+                    emissions resulting from <b>peat decomposition.</b>
+                  </p>
+                </div>
+              </div> -->
+              <div class="">
+                <img
+                  src="@/assets/images/benefit-detail/carbon.png"
+                  alt="carbon"
+                  class=""
+                  style="aspect-ratio: 1/1; height: 204px; min-height: 204px"
+                />
+              </div>
             </div>
             <!-- <div
               v-if="benefitData.peatDecomposition !== 'false'"
@@ -119,14 +150,18 @@ export default defineNuxtComponent({
       </section>
 
       <!-- SECTION 2 -->
-      <section v-if="isRestoration" class="bg-blue-lighter rounded-4 p-3 mb-4">
-        <h6 class="mb-3">
+      <section v-if="isRestoration" class="bg-blue-lighter rounded-4 p-4 mb-4">
+        <h6 class="fs-6-5 mb-3 pt-2">
           {{ $t("dataAnalyzer.benefit.C5") }}
-          <Popper placement="bottom">
-            <Icon name="ph:info" style="margin-bottom: 2px" class="pointer" />
+          <Popper placement="bottom-end">
+            <Icon
+              name="ph:info"
+              style="margin-bottom: 2px; width: 30px; height: 30px"
+              class="pointer"
+            />
             <template #content>
               <div
-                class="bg-white border border-black rounded-3 border-1 p-3 popover-content fs-8 fw-light m-3 shadow-sm max-w-md"
+                class="bg-white border border-black rounded-3 border-1 p-3 popover-content fs-8 fw-light m-3 shadow-sm max-w-xs"
               >
                 {{ $t("dataAnalyzer.benefitDetail.C9") }}
               </div>
@@ -138,15 +173,18 @@ export default defineNuxtComponent({
             src="@/assets/images/benefit-detail/carbon-acc-img.png"
             alt="carbon"
             class="col-lg-6 rounded-start-3"
+            style="object-fit: cover"
           />
           <div class="col-lg-6">
             <div
-              class="p-3 bg-white h-100 rounded-end-3 d-flex flex-column justify-content-center"
+              class="p-5 bg-white h-100 rounded-end-3 d-flex flex-column justify-content-center"
             >
               <h1 class="text-blue-primary mb-1">
                 {{ benefitData.totalSequesteredCo2 }} ton
               </h1>
-              <h4 class="mb-3">{{ $t("dataAnalyzer.benefitDetail.C3") }}</h4>
+              <h4 class="text-green-darker fs-7 fw-semibold mb-2">
+                {{ $t("dataAnalyzer.benefitDetail.C3") }}
+              </h4>
               <p class="fs-8 mb-2 text-green-darker">
                 <!-- WIP -->
                 {{
@@ -167,17 +205,17 @@ export default defineNuxtComponent({
         v-if="benefitData.carbonSequesteredTotal !== 'false'"
         class="bg-blue-lighter rounded-3 p-3 mb-4"
       >
-        <h6 class="mb-3">
+        <h6 class="fs-6-5 mb-3">
           {{ $t("dataAnalyzer.benefitDetail.C5") }}
-          <Popper placement="bottom">
+          <Popper placement="bottom-end">
             <Icon
               name="ph:info"
-              style="margin-bottom: 2px"
+              style="margin-bottom: 2px; width: 30px; height: 30px"
               class="pointer"
             />
             <template #content>
               <div
-                class="bg-white border border-black rounded-3 border-1 p-3 popover-content fs-8 fw-light m-3 shadow-sm max-w-md"
+                class="bg-white border border-black rounded-3 border-1 p-3 popover-content fs-8 fw-light m-3 shadow-sm max-w-xs"
               >
                 {{ $t("dataAnalyzer.benefitDetail.C10") }}
               </div>

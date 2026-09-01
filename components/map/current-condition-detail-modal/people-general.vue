@@ -155,12 +155,12 @@ export default defineNuxtComponent({
   >
     <!-- SECTION 1 -->
     <section class="mb-5" :class="isModal ? 'px-4' : ''">
-      <div :class="isModal ? 'mb-5' : 'd-none'">
+      <!-- <div :class="isModal ? 'mb-5' : 'd-none'">
         <h5 class="fw-bold text-neutral-900 text-center">
           {{ $t("dataAnalyzer.currentCondition.P1") }}
         </h5>
         <hr class="border-2 mx-auto max-w-4xs w-100 opacity-100" />
-      </div>
+      </div> -->
       <div class="row g-3 text-white">
         <div class="col-md-6 all-center">
           <div

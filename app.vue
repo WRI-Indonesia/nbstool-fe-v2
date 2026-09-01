@@ -20,5 +20,10 @@ export default defineNuxtComponent({
       validateOnModelUpdate: true,
     });
   },
+  mounted() {
+    const { initialize } = useHotjar();
+
+    initialize();
+  },
 });
 </script>

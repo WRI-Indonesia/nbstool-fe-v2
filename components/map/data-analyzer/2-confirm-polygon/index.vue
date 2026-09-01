@@ -17,7 +17,9 @@ import {
   vectorLayerProvider,
   type TVectorLayerProvider,
   mapProvider,
+  historyProvider,
   type TMapProvider,
+  type THistoryProvider,
 } from "~/components/map/provider";
 import { IInputPolygonRes } from "~/components/map/data-analyzer/2-confirm-polygon/models";
 import { useAuthStore } from "~/store/auth";
@@ -29,6 +31,7 @@ export default defineNuxtComponent({
   },
   setup() {
     const injectedStage = inject<TStageProvider>(stageProvider);
+    const injectedHistory = inject<THistoryProvider>(historyProvider);
     const injectedPolygon = inject<TPolygonProvider>(polygonProvider);
     const injectedMap = inject<TMapProvider>(mapProvider);
     const injectedVectorLayer =
@@ -47,6 +50,7 @@ export default defineNuxtComponent({
     return {
       reselectLocation,
       injectedStage,
+      injectedHistory,
       injectedPolygon,
       injectedDrawInteraction,
       injectedVectorLayer,
@@ -132,15 +136,16 @@ export default defineNuxtComponent({
 <template>
   <section
     v-if="!isLoading"
-    class="d-flex flex-column gap-2 fade-transition text-neutral-800"
+    class="d-flex flex-column gap-2 fade-transition text-neutral-800 px-3 pt-4 pb-4"
   >
-    <button
-      class="bg-white rounded-pill border-0 d-flex gap-2 align-items-center darken-hover-light align-self-start"
-      @click="reselectLocation"
-    >
-      <NbsIconChevronLeft />
-      <span class="fs-6 fw-bold">{{ $t("dataAnalyzer.drawPolygon.DP1") }}</span>
-    </button>
+    <Breadcrumb
+      :back-callback="
+        () => {
+          if (reselectLocation) reselectLocation();
+        }
+      "
+    />
+
     <Draw v-if="$props.condition === 'draw'" />
     <Upload v-if="$props.condition === 'upload'" />
 
@@ -161,33 +166,43 @@ export default defineNuxtComponent({
           "
         >
           <p
-            class="fs-6 mb-3"
+            class="fs-7 mb-3"
             :class="isTooBig ? 'text-error-400' : 'text-white'"
           >
             {{ $t("dataAnalyzer.drawPolygon.DP4") }}
           </p>
-          <h2 :class="isTooBig ? 'text-error-400' : 'text-white'">
+          <p
+            class="fs-3 fw-bold"
+            :class="isTooBig ? 'text-error-400' : 'text-white'"
+          >
             {{ measure.toLocaleString("en-US") }} Ha
-          </h2>
+          </p>
         </div>
       </div>
+
       <div v-if="measure < maxDrawArea">
         <h6 class="mb-3">{{ $t("dataAnalyzer.drawPolygon.DP8") }}</h6>
         <div class="d-flex gap-3">
           <button
-            class="btn btn-sm btn-outline-green-primary flex-1 rounded-pill"
+            class="btn btn-sm border-neutral-800 text-neutral-800 fw-semibold flex-1 rounded-pill"
             @click="handleResetPolygon"
           >
             {{ $t("dataAnalyzer.drawPolygon.DP10") }}
           </button>
           <button
             class="btn btn-sm btn-green-primary flex-1 rounded-pill"
-            @click="() => injectedStage?.set(3)"
+            @click="
+              () => {
+                injectedStage?.set(3);
+                injectedHistory?.set(3);
+              }
+            "
           >
             {{ $t("dataAnalyzer.drawPolygon.DP9") }}
           </button>
         </div>
       </div>
+
       <div v-else>
         <h6 class="mb-2 text-error-500">
           <NbsIconMapTriangleWarning filled class="fs-5" /> The area is too big
@@ -206,7 +221,8 @@ export default defineNuxtComponent({
       </div>
     </div>
   </section>
-  <section v-else class="all-center flex-column gap-3">
+
+  <section v-else class="all-center flex-column gap-3 px-3 pt-4 pb-4">
     <div
       class="spinner-border m-2 text-green-secondary"
       style="height: 3.5rem; width: 3.5rem"

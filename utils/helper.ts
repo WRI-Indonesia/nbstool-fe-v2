@@ -60,7 +60,7 @@ function showModal(idModal: string) {
   // Add an event listener to click the button
   button.addEventListener("click", () => {
     // Remove the button from the "__nuxt" container
-    const container = document.getElementById("__nuxt") as HTMLElement;
+    const container = document?.getElementById("__nuxt") as HTMLElement;
     container.removeChild(button);
   });
 
@@ -68,6 +68,7 @@ function showModal(idModal: string) {
   const container = document.getElementById("__nuxt") as HTMLElement;
   container.appendChild(button);
 
+  console.log("buttnon", button);
   // Programmatically trigger a click event on the button
   button.click();
 }

@@ -9,6 +9,7 @@ export default defineNuxtComponent({
       required: true,
     },
     getDataOnInit: { type: Boolean, default: true },
+    spinnerContainerClass: { type: String, default: "" },
   },
   data() {
     return {
@@ -40,7 +41,11 @@ export default defineNuxtComponent({
 
 <template>
   <div class="h-100 w-100">
-    <div :class="isLoading ? 'all-center h-100 w-100' : 'd-none'">
+    <div
+      :class="
+        isLoading ? `all-center h-100 w-100 ${spinnerContainerClass}` : 'd-none'
+      "
+    >
       <div class="spinner-border text-green-primary" role="status">
         <span class="visually-hidden">Loading...</span>
       </div>

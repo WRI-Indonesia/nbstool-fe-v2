@@ -4,10 +4,16 @@ interface CarbonStorageData {
   aboveGroundBiomass: number;
   soilOrganicCarbon: number;
   belowGroundBiomass: number;
+  totalCarbonStorage: string;
 }
 
 export const initCarbonStorageChart = (data: CarbonStorageData) => {
-  const { aboveGroundBiomass, soilOrganicCarbon, belowGroundBiomass } = data;
+  const {
+    aboveGroundBiomass,
+    soilOrganicCarbon,
+    belowGroundBiomass,
+    totalCarbonStorage,
+  } = data;
   // eslint-disable-next-line import/no-named-as-default-member
   return Highcharts.chart({
     accessibility: { enabled: false },
@@ -15,12 +21,19 @@ export const initCarbonStorageChart = (data: CarbonStorageData) => {
       renderTo: "initCarbonStorageChartDetail",
       type: "pie",
       backgroundColor: "transparent",
-      height: 140,
+      height: 360,
       margin: 0,
-      width: 140,
+      width: 360,
     },
     title: {
-      text: "",
+      text: `${totalCarbonStorage}<br/>CO<sub>2</sub>e`,
+      verticalAlign: "middle",
+      floating: true,
+      style: {
+        fontSize: "36px",
+        fontWeight: "600",
+        color: "rgba(18, 94, 146, 1)",
+      },
     },
     plotOptions: {
       pie: {
@@ -34,7 +47,7 @@ export const initCarbonStorageChart = (data: CarbonStorageData) => {
             enabled: true,
             format: "{point.y:.1f}%",
             style: {
-              fontSize: "12px",
+              fontSize: "16px",
               color: "black",
               textOutline: "white",
             },
@@ -52,7 +65,7 @@ export const initCarbonStorageChart = (data: CarbonStorageData) => {
       {
         name: "Carbon Storage",
         type: "pie",
-        innerSize: "70%",
+        innerSize: "85%",
         data: [
           {
             name: "Above Ground Biomass",

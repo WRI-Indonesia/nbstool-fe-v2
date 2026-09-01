@@ -44,6 +44,8 @@ import {
   vectorLayerProvider,
   currentBasemapProvider,
   interventionTypeProvider,
+  goBackProvider,
+  historyProvider,
 } from "~/components/map/provider";
 import { BASEMAP_OSM_LAYER, BASEMAP_SATELLITE_LAYER } from "~/utils/const";
 import type {
@@ -147,6 +149,7 @@ export default defineNuxtComponent({
     return {
       map: null as OlMap | null,
       stage: 1 as number, // stage for data analyzer
+      history: 1 as number, // history for data analyzer
       vectorLayer: vectorLayer as VectorLayer<VectorSource<Geometry>>,
       drawInteraction: null as Draw | null,
       polygon: null as Polygon | null,
@@ -181,6 +184,13 @@ export default defineNuxtComponent({
         return {
           get: () => stage,
           set: (stage: number) => (this.$data.stage = stage),
+        };
+      }),
+      [historyProvider as symbol]: computed(() => {
+        const history = this.$data.history;
+        return {
+          get: () => history,
+          set: (history: number) => (this.$data.history = history),
         };
       }),
       [vectorLayerProvider as symbol]: computed(() => {
@@ -255,11 +265,33 @@ export default defineNuxtComponent({
           map.removeInteraction(drawInteraction);
         }
         this.$data.stage = 1;
+        this.$data.history = 1;
         this.$data.climate = null;
         this.$data.people = null;
         this.$data.siteInformation = null;
         this.$data.nature = null;
         this.$data.benefit = null;
+      }),
+      [goBackProvider as symbol]: computed(() => {
+        // const { map, vectorLayer, drawInteraction } = this.$data;
+        // vectorLayer.getSource()?.clear();
+        // this.$data.polygon = null;
+        // if (drawInteraction && map) {
+        //   map.removeInteraction(drawInteraction);
+        // }
+        const thisStage = this.$data.stage;
+
+        // console.log("stageee", thisStage);
+
+        if (thisStage === 3) this.$data.stage = 1;
+        else if (thisStage > 1) this.$data.stage = thisStage - 1;
+
+        // console.log("stageee after", this.$data.stage);
+        // this.$data.climate = null;
+        // this.$data.people = null;
+        // this.$data.siteInformation = null;
+        // this.$data.nature = null;
+        // this.$data.benefit = null;
       }),
       [climateProvider as symbol]: computed(() => {
         const climate = this.$data.climate;
@@ -742,9 +774,9 @@ export default defineNuxtComponent({
 
 <template>
   <div>
-    <CurrentConditionDetailModal />
-    <BenefitDetailModal />
-    <GenerateTemplateModal />
+    <!-- <CurrentConditionDetailModal /> -->
+    <!-- <BenefitDetailModal /> -->
+    <!-- <GenerateTemplateModal /> -->
     <MapExport />
     <div id="map-root" class="position-relative vh-100 vw-100 overflow-hidden">
       <LayoutHeader />
@@ -779,10 +811,10 @@ export default defineNuxtComponent({
       </button>
       <div
         id="data-analyzer-container"
-        style="top: 88px; left: 465px; transition: left 0.2s linear"
-        class="position-absolute z-1"
-        :style="{ left: isShowLayerList ? '465px' : '115px' }"
+        style="top: 71px; left: 96px; transition: left 0.2s linear"
+        class="position-absolute z-2 border-top"
       >
+        <!-- :style="{ left: isShowLayerList ? '465px' : '115px' }" -->
         <MapDataAnalyzer />
       </div>
       <MapLegend

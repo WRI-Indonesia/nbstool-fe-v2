@@ -277,7 +277,7 @@ export default defineNuxtComponent({
                       class="d-flex flex-column justify-content-center h-100"
                     >
                       <button
-                        class="btn btn-green-primary btn-sm w-100 rounded-pill fs-8"
+                        class="btn btn-green-primary btn-sm w-100 rounded-pill fs-9"
                         @click="() => exportAsCSV()"
                       >
                         Export Project Data

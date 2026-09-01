@@ -3,11 +3,22 @@ export default defineNuxtComponent({});
 </script>
 
 <template>
-  <div class="d-flex gap-3 py-2 px-3 align-items-center">
-    <NbsIconMapDrawPolygon class="draw-polygon-icon" filled />
-    <div class="flex-1 mb-1">
-      <p class="fs-6 fw-bold mb-1">{{ $t("dataAnalyzer.drawPolygon.DP2") }}</p>
-      <p class="fs-9 text-neutral-600">
+  <div class="d-flex flex-row gap-4 p-3 align-items-center rounded-1">
+    <!-- <div
+    class="d-flex flex-row gap-4 p-3 align-items-center border-1 border-green-primary border-dashed bg-green-lighter rounded-1"
+  > -->
+    <div>
+      <NbsIconMapDrawPolygon
+        class="draw-polygon-icon"
+        filled
+        style="height: 64px; width: 64px"
+      />
+    </div>
+    <div class="d-flex flex-column gap-2">
+      <p class="fs-7 fw-semibold text-neutral-800 lh-120">
+        {{ $t("dataAnalyzer.drawPolygon.DP2") }}
+      </p>
+      <p class="fs-9 fw-medium text-neutral-600 lh-145">
         {{ $t("dataAnalyzer.drawPolygon.DP3") }}
       </p>
     </div>

@@ -16,11 +16,13 @@ import {
   vectorLayerProvider,
   drawInteractionProvider,
   polygonProvider,
+  historyProvider,
   type TStageProvider,
   type TVectorLayerProvider,
   type TMapProvider,
   type TDrawInteractionProvider,
   type TPolygonProvider,
+  type THistoryProvider,
   TCurrentLayerProvider,
   currentLayerProvider,
 } from "~/components/map/provider";
@@ -50,6 +52,7 @@ export default defineNuxtComponent({
 
     const injectedMap = inject<TMapProvider>(mapProvider);
     const injectedStage = inject<TStageProvider>(stageProvider);
+    const injectedHistory = inject<THistoryProvider>(historyProvider);
     const injectedVectorLayer =
       inject<TVectorLayerProvider>(vectorLayerProvider);
     const injectedPolygon = inject<TPolygonProvider>(polygonProvider);
@@ -66,6 +69,7 @@ export default defineNuxtComponent({
       injectedDrawInteraction,
       injectedPolygon,
       injectedCurrentLayer,
+      injectedHistory,
       apiUrl: config.public.apiUrl,
     };
   },
@@ -73,8 +77,11 @@ export default defineNuxtComponent({
     onUploadShp() {
       this.$props.handleUploadStage();
       this.injectedStage?.set(2);
+      this.injectedHistory?.set(2);
+      this.injectedPolygon?.set(null);
     },
     onDrawPolygon() {
+      this.injectedPolygon?.set(null);
       const map = this.injectedMap?.get();
       const vectorLayer = this.injectedVectorLayer?.get();
       if (
@@ -157,6 +164,7 @@ export default defineNuxtComponent({
 
         this.$props.handleDrawStage();
         this.injectedStage?.set(2);
+        this.injectedHistory?.set(2);
       }
     },
   },
@@ -164,40 +172,75 @@ export default defineNuxtComponent({
 </script>
 
 <template>
-  <section class="fade-transition">
-    <h6 class="fs-8 mb-1">{{ $t("dataAnalyzer.initial.I1") }}</h6>
-    <p class="text-neutral-600 fs-9">
-      {{ $t("dataAnalyzer.initial.I2") }}
-    </p>
-    <div class="p-3">
-      <div class="row">
+  <section class="fade-transition d-flex flex-column row-gap-4 px-3 pt-4 pb-4">
+    <div class="d-flex flex-column row-gap-2">
+      <!-- <Breadcrumb
+        :back-callback="
+          () => {
+            const curStage = injectedStage?.get();
+
+            if (curStage && curStage > 0) {
+              injectedHistory?.set(curStage - 1);
+              injectedStage?.set(curStage - 1);
+            }
+          }
+        "
+      /> -->
+      <h6 class="fs-7 mb-1 text-neutral-800">
+        {{ $t("dataAnalyzer.initial.I1") }}
+      </h6>
+      <p class="text-neutral-600 fs-9">
+        {{ $t("dataAnalyzer.initial.I2") }}
+      </p>
+    </div>
+    <div class="">
+      <div class="row gx-3">
         <div class="col-6">
           <button
-            class="rounded-3 fs-9 text-green-darker border border-green-darker w-100 h-100 all-center flex-column gap-2 p-3 btn-hover"
+            class="rounded-3 fs-9 text-green-darker border border-1 border-green-primary w-100 h-100 text-start d-flex flex-column gap-2 p-3 btn-hover"
             type="button"
             data-bs-target=".layer-list-collapse"
             aria-expanded="false"
             aria-controls="layer-list-collapse"
             @click="onDrawPolygon"
           >
-            <NbsIconMapDrawPolygon class="draw-polygon-svg" />
-            {{ $t("dataAnalyzer.initial.I3") }}
+            <div class="d-flex flex-column gap-2">
+              <NbsIconMapDrawPolygon class="draw-polygon-svg" />
+              <p class="fw-semibold fs-8 lh-145 text-green-darker">
+                {{ $t("dataAnalyzer.initial.I3") }}
+              </p>
+            </div>
+            <div>
+              <p class="fw-regular fs-18 lh-145 text-neutral-700">
+                {{ $t("interactiveMap.U2") }}
+              </p>
+            </div>
           </button>
         </div>
         <div class="col-6">
           <button
-            class="rounded-3 border border-green-darker w-100 h-100 all-center flex-column fs-9 gap-2 p-3 btn-hover text-green-darker"
+            class="rounded-3 fs-9 text-green-darker border border-1 border-green-primary w-100 h-100 text-start d-flex flex-column gap-2 p-3 btn-hover"
             @click="onUploadShp"
           >
-            <NbsIconMapUploadShp class="upload-shp-svg" />
-            {{ $t("dataAnalyzer.initial.I4") }}
+            <div class="d-flex flex-column gap-2">
+              <NbsIconMapUploadShp filled class="upload-shp-svg" />
+              <p class="fw-semibold fs-8 lh-145 text-green-darker">
+                {{ $t("dataAnalyzer.initial.I4") }}
+              </p>
+            </div>
+            <div>
+              <p class="fw-regular fs-18 lh-145 text-neutral-700">
+                {{ $t("interactiveMap.U3") }}
+              </p>
+            </div>
           </button>
         </div>
       </div>
-      <p class="text-neutral-600 fs-9 text-center mt-3">
+      <!-- UNUSED COPY -->
+      <!-- <p class="text-neutral-600 fs-9 text-center mt-3">
         {{ $t("dataAnalyzer.initial.I5") }}<br />
         {{ $t("dataAnalyzer.initial.I6") }}
-      </p>
+      </p> -->
     </div>
   </section>
 </template>

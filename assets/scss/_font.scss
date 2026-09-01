@@ -169,6 +169,7 @@ $font-size-3: 36px; //H3
 $font-size-4: 30px; //H4
 $font-size-5: 24px; //H5
 $font-size-6: 20px; //H6
+$font-size-6-5: 18px; //H6
 $font-size-7: 16px; //p
 $font-size-8: 14px;
 $font-size-9: 12px;
@@ -195,6 +196,9 @@ $font-size-11: 8px;
 }
 .fs-6 {
   font-size: $font-size-6 !important;
+}
+.fs-6-5 {
+  font-size: $font-size-6-5 !important;
 }
 .fs-7 {
   font-size: $font-size-7 !important;
@@ -273,4 +277,8 @@ p {
 
 .ff-inter-var {
   font-family: "Inter", sans-serif !important;
+}
+
+.text-justify {
+  text-align: justify;
 }

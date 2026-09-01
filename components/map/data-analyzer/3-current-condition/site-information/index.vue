@@ -36,14 +36,13 @@ export default defineNuxtComponent({
   components: { LandCoverIcon },
   setup() {
     const config = useRuntimeConfig();
+    const auth = useAuthStore();
     const injectedSiteInformation = inject<TSiteInformationProvider>(
       siteInformationProvider,
     );
     const injectedVectorLayer =
       inject<TVectorLayerProvider>(vectorLayerProvider);
     const injectedPolygon = inject<TPolygonProvider>(polygonProvider);
-
-    const auth = useAuthStore();
 
     return {
       apiUrl: config.public.apiUrl,
@@ -62,6 +61,7 @@ export default defineNuxtComponent({
   },
   methods: {
     getData() {
+      console.log("get data site-information");
       const data = {
         section_type: "site_information",
         session_id: this.auth?.sessionId || "",
@@ -256,124 +256,124 @@ export default defineNuxtComponent({
 
 <template>
   <section id="current-condition-site-information">
-    <ApiHandler :api-callback="getData">
-      <div class="row gx-3 mb-3">
-        <div class="col-7 position-relative">
-          <div
-            id="current-condition-site-information-map"
-            class="rounded overflow-hidden h-100 w-100 current-condition-site-information-map"
-          ></div>
+    <!-- <ApiHandler :api-callback="getData"> -->
+    <div class="row gx-3 mb-3">
+      <div class="col-7 position-relative">
+        <div
+          id="current-condition-site-information-map"
+          class="rounded overflow-hidden h-100 w-100 current-condition-site-information-map"
+        ></div>
 
-          <div class="custom-overlay-box"></div>
+        <div class="custom-overlay-box"></div>
 
-          <div
-            class="position-absolute bottom-0 ml-2 mb-2 bg-white bg-opacity-75 p-1 rounded-3"
-          >
-            <div class="fs-10 text-neutral-700 fw-semibold lh-145">
-              {{ $t("dataAnalyzer.currentCondition.SI5") }}
-            </div>
-            <div class="fs-9 fw-medium text-black lh-145">
-              {{ projectArea }} ha
-            </div>
+        <div
+          class="position-absolute bottom-0 ml-2 mb-2 bg-white bg-opacity-75 p-1 rounded-3"
+        >
+          <div class="fs-10 text-neutral-700 fw-semibold lh-145">
+            {{ $t("dataAnalyzer.currentCondition.SI5") }}
+          </div>
+          <div class="fs-9 fw-medium text-black lh-145">
+            {{ projectArea }} ha
           </div>
         </div>
-        <div class="col-5">
-          <div class="rounded-3 bg-neutral-100 p-3 mb-3">
-            <div class="fs-10 fw-semibold lh-145 text-neutral-700 mb-2">
-              {{ $t("dataAnalyzer.currentCondition.SI2") }}
-            </div>
-            <div class="fs-10 fw-regular lh-145 text-neutral-700">
-              {{ $t("dataAnalyzer.currentCondition.SI3") }}:
-            </div>
-            <div class="fs-9 fw-medium lh-145 mb-2">
-              {{ data?.administrative_boundaries.province ?? "-" }}
-            </div>
-            <div class="fs-10 fw-regular lh-145 text-neutral-700">
-              {{ $t("dataAnalyzer.currentCondition.SI4") }}:
+      </div>
+      <div class="col-5">
+        <div class="rounded-3 bg-neutral-100 p-3 mb-3">
+          <div class="fs-10 fw-semibold lh-145 text-neutral-700 mb-2">
+            {{ $t("dataAnalyzer.currentCondition.SI2") }}
+          </div>
+          <div class="fs-10 fw-regular lh-145 text-neutral-700">
+            {{ $t("dataAnalyzer.currentCondition.SI3") }}:
+          </div>
+          <div class="fs-9 fw-medium lh-145 mb-2">
+            {{ data?.administrative_boundaries.province ?? "-" }}
+          </div>
+          <div class="fs-10 fw-regular lh-145 text-neutral-700">
+            {{ $t("dataAnalyzer.currentCondition.SI4") }}:
+          </div>
+          <div class="fs-9 fw-medium lh-145">
+            {{ data?.administrative_boundaries.country ?? "-" }}
+          </div>
+        </div>
+        <div class="rounded-3 bg-neutral-100">
+          <img
+            src="@/assets/images/data-analyzer/elevation-level.png"
+            alt="elevation-level"
+            class="w-100"
+          />
+          <div class="p-3">
+            <div class="fs-10 fw-semibold lh-145 text-neutral-700">
+              {{ $t("dataAnalyzer.currentCondition.SI6") }}
             </div>
             <div class="fs-9 fw-medium lh-145">
-              {{ data?.administrative_boundaries.country ?? "-" }}
-            </div>
-          </div>
-          <div class="rounded-3 bg-neutral-100">
-            <img
-              src="@/assets/images/data-analyzer/elevation-level.png"
-              alt="elevation-level"
-              class="w-100"
-            />
-            <div class="p-3">
-              <div class="fs-10 fw-semibold lh-145 text-neutral-700">
-                {{ $t("dataAnalyzer.currentCondition.SI6") }}
-              </div>
-              <div class="fs-9 fw-medium lh-145">
-                {{ data?.elevation.number_of }}&nbsp;
-                {{ $t("dataAnalyzer.currentCondition.SI7") }}
-              </div>
+              {{ data?.elevation.number_of }}&nbsp;
+              {{ $t("dataAnalyzer.currentCondition.SI7") }}
             </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="rounded-3 bg-neutral-700 p-3 text-white mb-3">
-        <div class="fs-10 fw-semibold lh-145 text-neutral-200 mb-2">
-          {{ $t("dataAnalyzer.currentCondition.SI8") }}
-        </div>
-        <div class="d-flex gap-3 align-items-center">
-          <div
-            v-for="(landCover, i) in data?.land_cover"
-            :key="landCover.lc_class"
-          >
-            <div v-if="i < 3" style="width: 90px" class="text-center">
-              <div
-                class="fs-9 fw-medium cut-text"
-                :title="renderLandCoverTitle(landCover.lc_class)"
-              >
-                {{ renderLandCoverTitle(landCover.lc_class) }}
-              </div>
-              <LandCoverIcon :icon-type="landCover.lc_class" class="my-2" />
-              <div class="fs-10 lh-145">{{ landCover.area_ha }} Ha</div>
-              <div class="fs-10 lh-145">{{ `(${landCover.area_pct}%)` }}</div>
-            </div>
-          </div>
-        </div>
+    <div class="rounded-3 bg-neutral-700 p-3 text-white mb-3">
+      <div class="fs-10 fw-semibold lh-145 text-neutral-200 mb-2">
+        {{ $t("dataAnalyzer.currentCondition.SI8") }}
       </div>
-      <div class="row gx-3">
-        <div class="col-6">
-          <div class="rounded-3 border px-3 py-2 h-100">
-            <p class="text-neutral-700 fs-8 mb-1 fw-semibold text-center">
-              {{ $t("dataAnalyzer.currentCondition.SI17") }}
-            </p>
+      <div class="d-flex gap-3 align-items-center">
+        <div
+          v-for="(landCover, i) in data?.land_cover"
+          :key="landCover.lc_class"
+        >
+          <div v-if="i < 3" style="width: 90px" class="text-center">
             <div
-              id="current-condition-site-information-deforest-map"
-              class="overflow-hidden h-75 w-100"
-            ></div>
-          </div>
-        </div>
-        <div class="col-6">
-          <div class="rounded-3 bg-black text-white p-3 mb-3">
-            <div class="fs-9 fw-semibold lh-145 text-neutral-100 mb-1">
-              {{ $t("dataAnalyzer.currentCondition.SI18") }}
+              class="fs-9 fw-medium cut-text"
+              :title="renderLandCoverTitle(landCover.lc_class)"
+            >
+              {{ renderLandCoverTitle(landCover.lc_class) }}
             </div>
-            <div class="fs-9 fw-bold lh-145">
-              {{ deforestationRiskType }}
-            </div>
-          </div>
-          <div class="rounded-3 bg-neutral-100 p-3">
-            <div class="fs-10 fw-semibold lh-145 text-neutral-900 mb-2">
-              {{ $t("dataAnalyzer.currentCondition.SI22") }}
-            </div>
-            <ol type="1" class="fs-9 fw-medium lh-145 text m-0 ps-3">
-              <li
-                v-for="driver in data?.driver_of_deforestation.driver_list"
-                :key="driver.driver"
-              >
-                {{ renderDriverOfDeforestationTitle(driver.driver) }}
-              </li>
-            </ol>
+            <LandCoverIcon :icon-type="landCover.lc_class" class="my-2" />
+            <div class="fs-10 lh-145">{{ landCover.area_ha }} Ha</div>
+            <div class="fs-10 lh-145">{{ `(${landCover.area_pct}%)` }}</div>
           </div>
         </div>
       </div>
-    </ApiHandler>
+    </div>
+    <div class="row gx-3">
+      <div class="col-6">
+        <div class="rounded-3 border px-3 py-2 h-100">
+          <p class="text-neutral-700 fs-8 mb-1 fw-semibold text-center">
+            {{ $t("dataAnalyzer.currentCondition.SI17") }}
+          </p>
+          <div
+            id="current-condition-site-information-deforest-map"
+            class="overflow-hidden h-75 w-100"
+          ></div>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="rounded-3 bg-black text-white p-3 mb-3">
+          <div class="fs-9 fw-semibold lh-145 text-neutral-100 mb-1">
+            {{ $t("dataAnalyzer.currentCondition.SI18") }}
+          </div>
+          <div class="fs-9 fw-bold lh-145">
+            {{ deforestationRiskType }}
+          </div>
+        </div>
+        <div class="rounded-3 bg-neutral-100 p-3">
+          <div class="fs-10 fw-semibold lh-145 text-neutral-900 mb-2">
+            {{ $t("dataAnalyzer.currentCondition.SI22") }}
+          </div>
+          <ol type="1" class="fs-9 fw-medium lh-145 text m-0 ps-3">
+            <li
+              v-for="driver in data?.driver_of_deforestation.driver_list"
+              :key="driver.driver"
+            >
+              {{ renderDriverOfDeforestationTitle(driver.driver) }}
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <!-- </ApiHandler> -->
   </section>
 </template>
 

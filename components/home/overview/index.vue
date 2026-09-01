@@ -23,6 +23,11 @@ export default defineNuxtComponent({
   data() {
     return {
       currentTab: 0,
+      vidArr: [
+        ["/a1.avif", "/a2.avif", "/a33.avif"],
+        ["/b2.avif", "/b1.avif"],
+        ["/c1.avif", "/c2.avif", "/c3.avif"],
+      ],
     };
   },
   methods: {
@@ -82,7 +87,11 @@ export default defineNuxtComponent({
       <div class="container-default p-0">
         <!-- ITEMS -->
         <Carousel v-bind="settings" ref="carousel">
-          <Slide v-for="feature in features" :key="feature.id" class="px-3">
+          <Slide
+            v-for="(feature, index) in features"
+            :key="feature.id"
+            class="px-3"
+          >
             <div class="row gx-0 bg-card rounded-3">
               <div class="col-md-6 position-relative">
                 <div
@@ -91,7 +100,7 @@ export default defineNuxtComponent({
                   {{ feature.tag }}
                 </div>
                 <img
-                  :src="feature.imgUrl"
+                  :src="vidArr[currentTab][index]"
                   :alt="feature.imgAlt"
                   class="rounded-start-3 w-100 h-100 ratio-1x1 ratio"
                   loading="lazy"

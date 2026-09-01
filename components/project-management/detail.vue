@@ -296,7 +296,7 @@ export default defineNuxtComponent({
                     <span class="visually-hidden">Loading...</span>
                   </div>
                 </button>
-                <!-- <button
+                <button
                   class="btn btn-sm btn-green-primary rounded-pill fs-9"
                   :style="{ width: currentProject ? '150px' : '50px' }"
                   @click="onSendDocument(document)"
@@ -315,7 +315,7 @@ export default defineNuxtComponent({
                       <span class="visually-hidden">Loading...</span>
                     </div>
                   </div>
-                </button> -->
+                </button>
               </div>
             </td>
           </tr>

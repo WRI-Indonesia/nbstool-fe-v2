@@ -1088,6 +1088,7 @@ export const seedEn = {
       SI47: "This project area features only {X1} ha of mangrove, contributing to its ecological diversity.",
       SI48: "This project area doesn't have peatland or mangrove.",
       SI49: "Other",
+      SI50: "Deforestation in this project area in the past 10 years is driven by:",
     },
     generateDocumentSuccess: {
       GDS1: "The document is processing",

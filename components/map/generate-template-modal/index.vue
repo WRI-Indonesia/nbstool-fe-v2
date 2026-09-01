@@ -188,7 +188,7 @@ export default defineNuxtComponent({
     id="generateTemplateModal"
     class="modal fade"
     tabindex="-1"
-    aria-labelledby="currentConditionDetailModalLabel"
+    aria-labelledby="GenerateTemplatelModalLabel"
     aria-hidden="true"
   >
     <div class="modal-dialog modal-lg">
@@ -212,6 +212,7 @@ export default defineNuxtComponent({
               class="btn-close"
               data-bs-dismiss="modal"
               aria-label="Close"
+              :disabled="isLoading"
             ></button>
           </div>
         </div>
@@ -241,6 +242,7 @@ export default defineNuxtComponent({
                         handleClickTemplate('GENERAL');
                       }
                     "
+                    :disabled="isLoading"
                   >
                     <h5 class="mb-1 text-primary-600">
                       {{ $t("dataAnalyzer.documentStandardModal.DSM1") }}
@@ -254,6 +256,7 @@ export default defineNuxtComponent({
                   <button
                     class="btn btn-neutral-100 rounded-3 py-5 text-center h-100 w-100 template-type-button"
                     @click="() => handleTemplate('CCB')"
+                    :disabled="isLoading"
                   >
                     <h5 class="mb-1 text-primary-600">
                       {{ $t("dataAnalyzer.documentStandardModal.DSM3") }}
@@ -297,6 +300,7 @@ export default defineNuxtComponent({
                           configValue.includes(conf.value) ? true : false
                         "
                         @click="handleClick(conf.value)"
+                        :disabled="isLoading"
                       />
                       <label
                         class="form-check-label fs-8 fw-medium text-primary-600"
@@ -311,13 +315,14 @@ export default defineNuxtComponent({
                   >
                     <button
                       class="col-6 btn btn-outline-green-primary rounded-pill"
+                      :disabled="isLoading"
                       @click="handleSelectAll"
                     >
                       Select All
                     </button>
                     <button
                       class="col-6 btn btn-green-primary rounded-pill"
-                      :disabled="configValue.length === 0"
+                      :disabled="configValue.length === 0 || isLoading"
                       @click="handleTemplate('GENERAL')"
                     >
                       Download General Template

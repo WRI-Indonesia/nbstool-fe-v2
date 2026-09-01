@@ -54,7 +54,7 @@ export default defineNuxtComponent({
 
 <template>
   <div>
-    <GenerateTemplateModal />
+    <MapGenerateTemplateModal />
     <div class="bg-neutral-100 pt-6 pb-5">
       <div class="max-w-lg w-100 mx-auto p-4 min-vh-100">
         <a

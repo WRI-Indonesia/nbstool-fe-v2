@@ -43,6 +43,7 @@ $tertiary-600: rgba(194, 116, 34, 1);
 $tertiary-700: rgba(146, 87, 25, 1);
 $tertiary-800: rgba(97, 58, 17, 1);
 
+$primary-25: rgba(233, 248, 241, 1);
 $primary-50: rgba(240, 255, 253, 1);
 $primary-500: rgba(7, 127, 104, 1);
 $primary-600: rgba(6, 102, 83, 1);
@@ -147,6 +148,7 @@ $theme-colors: map-merge(
     "tertiary-600": $tertiary-600,
     "tertiary-700": $tertiary-700,
     "tertiary-800": $tertiary-800,
+    "primary-25": $primary-25,
     "primary-50": $primary-50,
     "primary-500": $primary-500,
     "primary-600": $primary-600,

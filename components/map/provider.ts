@@ -18,6 +18,7 @@ import type { BenefitDto } from "~/components/map/data-analyzer/4-benefit";
 
 type TMapProvider = { get: () => OlMap | null };
 type TStageProvider = { get: () => number; set: (stage: number) => void };
+type THistoryProvider = { get: () => number; set: (history: number) => void };
 type TVectorLayerProvider = {
   get: () => VectorLayer<VectorSource<Geometry>>;
   set: (vectorLayer: VectorLayer<VectorSource<Geometry>>) => void;
@@ -51,6 +52,7 @@ type TIsShowLayerListProvider = {
   set: (show: boolean) => void;
 };
 type TReselectLocationProvider = () => void;
+type TGoBackProvider = () => void;
 type TClimateProvider = {
   get: () => ClimateDto | null;
   set: (climate: ClimateDto | null) => void;
@@ -90,6 +92,7 @@ type TPolygonProviderNew = {
 
 const mapProvider = Symbol() as InjectionKey<TMapProvider>;
 const stageProvider = Symbol() as InjectionKey<TStageProvider>;
+const historyProvider = Symbol() as InjectionKey<THistoryProvider>;
 const vectorLayerProvider = Symbol() as InjectionKey<TVectorLayerProvider>;
 const drawInteractionProvider =
   Symbol() as InjectionKey<TDrawInteractionProvider>;
@@ -102,8 +105,9 @@ const isShowLayerListProvider =
   Symbol() as InjectionKey<TIsShowLayerListProvider>;
 const reselectLocationProvider =
   Symbol() as InjectionKey<TReselectLocationProvider>;
+const goBackProvider = Symbol() as InjectionKey<TGoBackProvider>;
 const climateProvider = Symbol() as InjectionKey<TClimateProvider>;
-const peopleProvider = Symbol() as InjectionKey<TPeopleProvider>;
+const peopleProvider = Symbol() as InjectionKey<TPeopleProvider<PeopleDto>>;
 const natureProvider = Symbol() as InjectionKey<TNatureProvider>;
 const siteInformationProvider =
   Symbol() as InjectionKey<TSiteInformationProvider>;
@@ -126,6 +130,7 @@ export {
   idsLoadingProvider,
   isShowLayerListProvider,
   reselectLocationProvider,
+  goBackProvider,
   climateProvider,
   peopleProvider,
   natureProvider,
@@ -135,6 +140,7 @@ export {
   currentBasemapProvider,
   interventionTypeProvider,
   newPolygonProvider,
+  historyProvider,
 };
 export type {
   TMapProvider,
@@ -148,6 +154,7 @@ export type {
   TIdsLoadingProvider,
   TIsShowLayerListProvider,
   TReselectLocationProvider,
+  TGoBackProvider,
   TClimateProvider,
   TPeopleProvider,
   TNatureProvider,
@@ -157,4 +164,5 @@ export type {
   TCurrentBasemap,
   TInterventionTypeArr,
   TPolygonProviderNew,
+  THistoryProvider,
 };

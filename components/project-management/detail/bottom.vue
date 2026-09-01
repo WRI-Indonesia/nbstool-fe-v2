@@ -199,7 +199,7 @@ export default defineNuxtComponent({
   <section
     class="bg-white p-4 border border-neutral-300 border-top-0 shadow-sm rounded-bottom-3"
   >
-    <div class="w-100 max-w-sm mx-auto">
+    <div class="w-100 mx-auto" style="width: 1040px">
       <div class="all-center" :class="isLoading ? '' : 'd-none'">
         <div class="spinner-border text-green-primary" role="status">
           <span class="visually-hidden">Loading...</span>

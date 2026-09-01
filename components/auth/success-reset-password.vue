@@ -18,7 +18,13 @@ export default defineNuxtComponent({
 <template>
   <section>
     <div class="all-center flex-column text-center">
-      <NbsIconAuthResetPassword style="font-size: 150px" filled />
+      <!-- <NbsIconAuthResetPassword style="font-size: 150px" filled /> -->
+      <img
+        src="@/assets/images/auth/auth-reset-password.webp"
+        alt="logo"
+        class="mb-3"
+        :width="150"
+      />
       <h5 class="mb-1">{{ $t("auth.forgetPassword.FP7") }}</h5>
       <p class="fs-8 mb-4">{{ $t("auth.forgetPassword.FP8") }}</p>
       <button

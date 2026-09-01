@@ -263,23 +263,25 @@ export default defineNuxtComponent({
     economicOptionsComp() {
       const gpdArr = this.injectedPeople
         ?.get()
-        ?.country_specific?.economy?.current_price_chart.map((item) => ({
+        ?.country_specific?.economy?.current_price_chart?.map((item) => ({
           y: Number(item.gdp),
           x: new Date(Number(item.years), 0, 1).getTime(),
         }));
 
       const giniArr = this.injectedPeople
         ?.get()
-        ?.country_specific?.economy?.current_price_chart.map((item) => ({
+        ?.country_specific?.economy?.current_price_chart?.map((item) => ({
           y: Number(item.gini),
           x: new Date(Number(item.years), 0, 1).getTime(),
         }));
       const povArr = this.injectedPeople
         ?.get()
-        ?.country_specific?.economy?.current_price_chart.map((item, index) => ({
-          y: Number(item.poverty),
-          x: new Date(Number(item.years), 0, 1).getTime(),
-        }));
+        ?.country_specific?.economy?.current_price_chart?.map(
+          (item, index) => ({
+            y: Number(item.poverty),
+            x: new Date(Number(item.years), 0, 1).getTime(),
+          }),
+        );
 
       const temp = {
         chart: {
@@ -382,6 +384,7 @@ export default defineNuxtComponent({
     },
 
     industryOptionsComp() {
+      // @ts-ignore Outdated types
       const temp = {
         chart: {
           type: "pie",
@@ -414,12 +417,11 @@ export default defineNuxtComponent({
           {
             // name: "Registrations",
             colorByPoint: true,
-            // @ts-ignore Outdated types
             innerSize: "75%",
             size: "100%",
             data: this.injectedPeople
               ?.get()
-              ?.country_specific.economy.industries.map((item, index) => ({
+              ?.country_specific.economy.industries?.map((item, index) => ({
                 name: item.industry,
                 y: item.value,
                 // color: this.industryColorArr[index],
@@ -517,7 +519,7 @@ export default defineNuxtComponent({
 
         series: this.injectedPeople
           ?.get()
-          ?.country_specific.water.safe_source.map((item, index) => ({
+          ?.country_specific.water?.safe_source?.map((item, index) => ({
             name: item.source,
             type: "column",
             data: [
@@ -603,7 +605,7 @@ export default defineNuxtComponent({
               {
                 x: 0,
                 y: this.injectedPeople?.get()?.country_specific.health
-                  .stunting_pct,
+                  ?.stunting_pct,
               },
             ],
             color: "#8797FF",
@@ -615,7 +617,7 @@ export default defineNuxtComponent({
               {
                 x: 1,
                 y: this.injectedPeople?.get()?.country_specific.health
-                  .wasting_pct,
+                  ?.wasting_pct,
               },
             ],
             color: "#6E81FF",
@@ -627,7 +629,7 @@ export default defineNuxtComponent({
               {
                 x: 2,
                 y: this.injectedPeople?.get()?.country_specific.health
-                  .underweight_pct,
+                  ?.underweight_pct,
               },
             ],
             color: "#4457D1",
@@ -639,7 +641,7 @@ export default defineNuxtComponent({
               {
                 x: 3,
                 y: this.injectedPeople?.get()?.country_specific.health
-                  .overweight_pct,
+                  ?.overweight_pct,
               },
             ],
             color: "#33429E",
@@ -660,12 +662,12 @@ export default defineNuxtComponent({
     :class="isModal ? 'bg-neutral-100 pt-5' : ''"
   >
     <!-- SECTION 1 -->
-    <section class="mb-5" :class="isModal ? 'px-4' : ''">
+    <!-- <section class="mb-5" :class="isModal ? 'px-4' : ''">
       <div :class="isModal ? 'mb-5' : 'd-none'">
         <p class="fw-semibold text-black text-center fs-3 lh-125">People</p>
         <hr class="border-2 my-2 mx-auto max-w-4xs w-100 opacity-100" />
       </div>
-    </section>
+    </section> -->
 
     <!-- SECTION 2 -->
     <section class="mb-5" :class="isModal ? 'px-4' : ''">
@@ -682,20 +684,20 @@ export default defineNuxtComponent({
         </div>
         <p class="fw-medium fs-7 lh-150">
           The selected area is located in
-          {{ injectedPeople?.get()?.country_specific.location.district }}
+          {{ injectedPeople?.get()?.country_specific?.location?.district }}
           District/City of
-          {{ injectedPeople?.get()?.country_specific.location.province }}
+          {{ injectedPeople?.get()?.country_specific?.location?.province }}
           Province. It has a population of
           {{
             numberThousandSeparator(
-              injectedPeople?.get()?.country_specific.demography.general
+              injectedPeople?.get()?.country_specific?.demography?.general
                 ?.population,
             )
           }}
           people, with
           {{
             numberThousandSeparator(
-              injectedPeople?.get()?.country_specific.demography.general
+              injectedPeople?.get()?.country_specific?.demography?.general
                 ?.household,
             )
           }}
@@ -703,14 +705,14 @@ export default defineNuxtComponent({
           is
           {{
             numberThousandSeparator(
-              injectedPeople?.get()?.country_specific.demography.general
+              injectedPeople?.get()?.country_specific?.demography?.general
                 ?.density,
             )
           }}
           per sq km in density, with a population growth rate of
           {{
             Number(
-              injectedPeople?.get()?.country_specific.demography.general
+              injectedPeople?.get()?.country_specific?.demography?.general
                 ?.growth,
             ).toFixed(2)
           }}% per year.
@@ -731,7 +733,7 @@ export default defineNuxtComponent({
               <span class="text-tertiary-600 fs-5 fw-semibold"
                 >{{
                   numberThousandSeparator(
-                    injectedPeople?.get()?.country_specific.demography.general
+                    injectedPeople?.get()?.country_specific?.demography?.general
                       ?.population,
                   )
                 }}
@@ -754,7 +756,7 @@ export default defineNuxtComponent({
               <span class="text-tertiary-600 fs-5 fw-semibold"
                 >{{
                   numberThousandSeparator(
-                    injectedPeople?.get()?.country_specific.demography.general
+                    injectedPeople?.get()?.country_specific?.demography?.general
                       ?.density,
                   )
                 }}
@@ -777,7 +779,7 @@ export default defineNuxtComponent({
               <span class="text-tertiary-600 fs-5 fw-semibold"
                 >{{
                   numberThousandSeparator(
-                    injectedPeople?.get()?.country_specific.demography.general
+                    injectedPeople?.get()?.country_specific?.demography?.general
                       ?.household,
                   )
                 }}
@@ -800,7 +802,7 @@ export default defineNuxtComponent({
               <span class="text-tertiary-600 fs-5 fw-semibold"
                 >{{
                   Number(
-                    injectedPeople?.get()?.country_specific.demography.general
+                    injectedPeople?.get()?.country_specific?.demography?.general
                       ?.growth,
                   ).toFixed(2)
                 }}% <br />/year</span
@@ -841,43 +843,43 @@ export default defineNuxtComponent({
         <!--  -->
         <p class="fw-medium fs-7 lh-150">
           The unemployment and underemployment rates in
-          {{ injectedPeople?.get()?.country_specific.location.province }} are
+          {{ injectedPeople?.get()?.country_specific?.location.province }} are
           {{
             Number(
-              injectedPeople?.get()?.country_specific.employment.general
-                .unemployment_rate,
+              injectedPeople?.get()?.country_specific?.employment?.general
+                ?.unemployment_rate,
             ).toFixed(2)
           }}% and
           {{
             Number(
-              injectedPeople?.get()?.country_specific.employment.general
-                .underemployment_rate,
+              injectedPeople?.get()?.country_specific?.employment?.general
+                ?.underemployment_rate,
             ).toFixed(2)
           }}%, respectively. This translates to a total of
           {{
             numberThousandSeparator(
-              injectedPeople?.get()?.country_specific.employment.general
-                .unemployment_total,
+              injectedPeople?.get()?.country_specific?.employment?.general
+                ?.unemployment_total,
             )
           }}
           unemployed and
           {{
             numberThousandSeparator(
-              injectedPeople?.get()?.country_specific.employment.general
-                .underemployment_total,
+              injectedPeople?.get()?.country_specific?.employment?.general
+                ?.underemployment_total,
             )
           }}
           underemployed individuals. In
-          {{ injectedPeople?.get()?.country_specific.location.province }}, the
+          {{ injectedPeople?.get()?.country_specific?.location?.province }}, the
           majority of people are employed in the
           {{
-            injectedPeople?.get()?.country_specific.employment.general
-              .major_sector
+            injectedPeople?.get()?.country_specific?.employment?.general
+              ?.major_sector
           }}
           sector, with
           {{
-            injectedPeople?.get()?.country_specific.employment.general
-              .major_status
+            injectedPeople?.get()?.country_specific?.employment?.general
+              ?.major_status
           }}
           as the predominant job status.
         </p>
@@ -891,8 +893,8 @@ export default defineNuxtComponent({
                 <span class="text-tertiary-700 fs-5 fw-semibold text-center"
                   >{{
                     Number(
-                      injectedPeople?.get()?.country_specific.employment.general
-                        .unemployment_rate,
+                      injectedPeople?.get()?.country_specific?.employment
+                        ?.general?.unemployment_rate,
                     ).toFixed(2)
                   }}% of community</span
                 >
@@ -908,8 +910,8 @@ export default defineNuxtComponent({
                 <span class="text-tertiary-700 fs-5 fw-semibold text-center"
                   >{{
                     Number(
-                      injectedPeople?.get()?.country_specific.employment.general
-                        .underemployment_rate,
+                      injectedPeople?.get()?.country_specific.employment
+                        ?.general?.underemployment_rate,
                     ).toFixed(2)
                   }}% of community</span
                 >
@@ -930,7 +932,7 @@ export default defineNuxtComponent({
                 <ol class="text-tertiary-700 fs-6 fw-medium pl-3">
                   <li
                     v-for="item in injectedPeople?.get()?.country_specific
-                      .employment.status"
+                      ?.employment?.status"
                     :key="`detail-employment-${item.category}`"
                   >
                     <span class="">{{ item.category }}</span>
@@ -963,18 +965,18 @@ export default defineNuxtComponent({
               style="text-align: justify"
             >
               In the nearest district/city of
-              {{ injectedPeople?.get()?.country_specific.location.district }},
+              {{ injectedPeople?.get()?.country_specific?.location?.district }},
               {{
                 numberThousandSeparator(
-                  injectedPeople?.get()?.country_specific.education
-                    .total_school,
+                  injectedPeople?.get()?.country_specific?.education
+                    ?.total_school,
                 )
               }}
               people have graduated from school, and
               {{
                 numberThousandSeparator(
-                  injectedPeople?.get()?.country_specific.education
-                    .total_university,
+                  injectedPeople?.get()?.country_specific?.education
+                    ?.total_university,
                 )
               }}
               people have graduated from university.
@@ -984,12 +986,12 @@ export default defineNuxtComponent({
               style="text-align: justify"
             >
               Meanwhile, in
-              {{ injectedPeople?.get()?.country_specific.location.province }},
+              {{ injectedPeople?.get()?.country_specific?.location?.province }},
               the literacy rate is
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.education
-                    .total_literacy,
+                  injectedPeople?.get()?.country_specific?.education
+                    ?.total_literacy,
                 ).toFixed(2)
               }}%. Literacy refers to the capacity to recognize, comprehend,
               interpret, generate, convey, and calculate utilizing written and
@@ -1061,7 +1063,7 @@ export default defineNuxtComponent({
                     {{
                       Number(
                         injectedPeople?.get()?.country_specific?.education
-                          .total_literacy,
+                          ?.total_literacy,
                       ).toFixed(2)
                     }}% of community
                   </p>
@@ -1109,100 +1111,102 @@ export default defineNuxtComponent({
         >
           <p>
             The average net income of individuals in
-            {{ injectedPeople?.get()?.country_specific.location.province }} is
+            {{ injectedPeople?.get()?.country_specific?.location?.province }} is
             Rp
             {{
               numberThousandSeparator(
-                injectedPeople?.get()?.country_specific.economy
-                  .net_income_average,
+                injectedPeople?.get()?.country_specific?.economy
+                  ?.net_income_average,
               )
             }}. The predominant sector is
             {{
-              injectedPeople?.get()?.country_specific.economy
-                .net_income_average
+              injectedPeople?.get()?.country_specific?.economy
+                ?.net_income_average
             }}, with an average income of
             {{
               numberThousandSeparator(
-                injectedPeople?.get()?.country_specific.economy
-                  .net_income_sectors[0].value,
+                injectedPeople?.get()?.country_specific?.economy
+                  ?.net_income_sectors?.[0]?.value,
               )
             }}, followed by
             {{
-              injectedPeople?.get()?.country_specific.economy
-                .net_income_sectors[1].sector
+              injectedPeople?.get()?.country_specific?.economy
+                ?.net_income_sectors?.[1]?.sector
             }}
             at
             {{
               numberThousandSeparator(
-                injectedPeople?.get()?.country_specific.economy
-                  .net_income_sectors[1].value,
+                injectedPeople?.get()?.country_specific?.economy
+                  ?.net_income_sectors?.[1]?.value,
               )
             }}
             and
             {{
-              injectedPeople?.get()?.country_specific.economy
-                .net_income_sectors[2].sector
+              injectedPeople?.get()?.country_specific?.economy
+                ?.net_income_sectors?.[2]?.sector
             }}
             at
             {{
               numberThousandSeparator(
-                injectedPeople?.get()?.country_specific.economy
-                  .net_income_sectors[2].value,
+                injectedPeople?.get()?.country_specific?.economy
+                  ?.net_income_sectors?.[2]?.value,
               )
             }}.
           </p>
           <p>
             In
-            {{ injectedPeople?.get()?.country_specific.economy.latest_year }},
+            {{ injectedPeople?.get()?.country_specific?.economy?.latest_year }},
             the GDP at current prices for the
-            {{ injectedPeople?.get()?.country_specific.location.province }} was
-            Rp
+            {{ injectedPeople?.get()?.country_specific?.location?.province }}
+            was Rp
             {{
               numberThousandSeparator(
-                injectedPeople?.get()?.country_specific.economy.current_price,
+                injectedPeople?.get()?.country_specific?.economy?.current_price,
               )
             }}, with a GDP per capita of Rp
             {{
               numberThousandSeparator(
-                injectedPeople?.get()?.country_specific.economy.gdp_capita,
+                injectedPeople?.get()?.country_specific?.economy?.gdp_capita,
               )
             }}. The GDP growth rate was approximately
             {{
               Number(
-                injectedPeople?.get()?.country_specific.economy.growth_rate,
+                injectedPeople?.get()?.country_specific?.economy?.growth_rate,
               ).toFixed(2)
             }}%. The top five contributing industries to the GDP at current
             prices in
-            {{ injectedPeople?.get()?.country_specific.economy.latest_year }}
+            {{ injectedPeople?.get()?.country_specific?.economy?.latest_year }}
             are:
           </p>
           <p>
             Furthermore, economic indicators for
-            {{ injectedPeople?.get()?.country_specific.location.province }}
+            {{ injectedPeople?.get()?.country_specific?.location?.province }}
             reveal a Purchasing Power Parity (PPP) of
             {{
               numberThousandSeparator(
-                injectedPeople?.get()?.country_specific.economy
-                  .purchasing_power,
+                injectedPeople?.get()?.country_specific?.economy
+                  ?.purchasing_power,
               )
             }}, reflecting the relative cost of living. The Gini ratio is
             {{
               Number(
-                injectedPeople?.get()?.country_specific.economy.gini_ratio,
+                injectedPeople?.get()?.country_specific?.economy?.gini_ratio,
               ).toFixed(2)
             }}%, indicating income inequality, while the Consumer Price Index
             (CPI) for
-            {{ injectedPeople?.get()?.country_specific.economy.latest_year }} is
+            {{ injectedPeople?.get()?.country_specific?.economy?.latest_year }}
+            is
             {{
               numberThousandSeparator(
-                injectedPeople?.get()?.country_specific.economy.consumer_price,
+                injectedPeople?.get()?.country_specific?.economy
+                  ?.consumer_price,
               )
             }}, showing the level of inflation. The poverty line in
-            {{ injectedPeople?.get()?.country_specific.location.district }} is
+            {{ injectedPeople?.get()?.country_specific?.location?.district }} is
             set at
             {{
               Number(
-                injectedPeople?.get()?.country_specific.economy.poverty_line,
+                injectedPeople?.get()?.country_specific?.economy?.poverty_line,
               ).toFixed(2)
             }}, providing context for income distribution and economic
             well-being in the region.
@@ -1251,7 +1255,7 @@ export default defineNuxtComponent({
             >
               <div
                 v-for="(item, index) in injectedPeople?.get()?.country_specific
-                  .economy.industries"
+                  ?.economy?.industries"
                 :key="`industry-list-legend-${item.industry}`"
                 class="d-flex flex-row align-items-center gap-2"
               >
@@ -1308,8 +1312,8 @@ export default defineNuxtComponent({
                           Rp
                           {{
                             numberThousandSeparator(
-                              injectedPeople?.get()?.country_specific.economy
-                                .net_income_average,
+                              injectedPeople?.get()?.country_specific?.economy
+                                ?.net_income_average,
                             )
                           }}
                         </p>
@@ -1330,8 +1334,8 @@ export default defineNuxtComponent({
                           Rp
                           {{
                             numberThousandSeparator(
-                              injectedPeople?.get()?.country_specific.economy
-                                .gdp_capita,
+                              injectedPeople?.get()?.country_specific?.economy
+                                ?.gdp_capita,
                             )
                           }}
                         </p>
@@ -1354,8 +1358,8 @@ export default defineNuxtComponent({
                         <p class="fw-semibold fs-5 text-social-green">
                           {{
                             Number(
-                              injectedPeople?.get()?.country_specific.economy
-                                .growth_rate,
+                              injectedPeople?.get()?.country_specific?.economy
+                                ?.growth_rate,
                             ).toFixed(2)
                           }}%/year
                         </p>
@@ -1385,22 +1389,23 @@ export default defineNuxtComponent({
         <span class="fw-medium fs-7 text-neutral-800">
           There are
           {{
-            numberThousandSeparator(injectedPeople?.get()?.health.facilities)
+            numberThousandSeparator(injectedPeople?.get()?.health?.facilities)
           }}
           health facilities in the
-          {{ injectedPeople?.get()?.country_specific.location.district }} area,
-          including pharmacies, dentists, hospitals, midwives, doctors, clinics.
-          The number of medical staff and doctors in this jurisdiction is
+          {{ injectedPeople?.get()?.country_specific?.location?.district }}
+          area, including pharmacies, dentists, hospitals, midwives, doctors,
+          clinics. The number of medical staff and doctors in this jurisdiction
+          is
           {{
             numberThousandSeparator(
-              injectedPeople?.get()?.country_specific.health
-                .total_medical_worker,
+              injectedPeople?.get()?.country_specific?.health
+                ?.total_medical_worker,
             )
           }}
           and
           {{
             numberThousandSeparator(
-              injectedPeople?.get()?.country_specific.health.total_doctor,
+              injectedPeople?.get()?.country_specific?.health?.total_doctor,
             )
           }}, respectively.
         </span>
@@ -1414,7 +1419,7 @@ export default defineNuxtComponent({
                 <p class="text-social-royal-blue fs-0 fw-semibold lh-120">
                   {{
                     numberThousandSeparator(
-                      injectedPeople?.get()?.health.facilities,
+                      injectedPeople?.get()?.health?.facilities,
                     )
                   }}
                 </p>
@@ -1440,8 +1445,8 @@ export default defineNuxtComponent({
                     <p class="text-social-royal-blue fs-3 fw-semibold">
                       {{
                         numberThousandSeparator(
-                          injectedPeople?.get()?.country_specific.health
-                            .total_medical_worker,
+                          injectedPeople?.get()?.country_specific?.health
+                            ?.total_medical_worker,
                         )
                       }}
                     </p>
@@ -1464,8 +1469,8 @@ export default defineNuxtComponent({
                     <p class="text-social-royal-blue fs-3 fw-semibold">
                       {{
                         numberThousandSeparator(
-                          injectedPeople?.get()?.country_specific.health
-                            .total_doctor,
+                          injectedPeople?.get()?.country_specific?.health
+                            ?.total_doctor,
                         )
                       }}
                     </p>
@@ -1497,63 +1502,64 @@ export default defineNuxtComponent({
               style="text-align: justify"
             >
               Additionally, in
-              {{ injectedPeople?.get()?.country_specific.location.district }},
+              {{ injectedPeople?.get()?.country_specific?.location?.district }},
               the prevalence of stunting among children under 5 years of age is
               approximately
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.health.stunting_pct,
+                  injectedPeople?.get()?.country_specific?.health?.stunting_pct,
                 ).toFixed(2)
               }}%, wasting is
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.health.wasting_pct,
+                  injectedPeople?.get()?.country_specific?.health?.wasting_pct,
                 ).toFixed(2)
               }}%, underweight is
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.health
-                    .underweight_pct,
+                  injectedPeople?.get()?.country_specific?.health
+                    ?.underweight_pct,
                 ).toFixed(2)
               }}%, and overweight is
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.health.overweight_pct,
+                  injectedPeople?.get()?.country_specific?.health
+                    ?.overweight_pct,
                 ).toFixed(2)
               }}%. In
-              {{ injectedPeople?.get()?.country_specific.location.province }},
+              {{ injectedPeople?.get()?.country_specific?.location?.province }},
               the three most common disease are
               {{
-                injectedPeople?.get()?.country_specific.health.disease[0]
-                  .disease
+                injectedPeople?.get()?.country_specific?.health?.disease?.[0]
+                  ?.disease
               }}
               at
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.health.disease[0]
-                    .percentage,
+                  injectedPeople?.get()?.country_specific.health?.disease?.[0]
+                    ?.percentage,
                 ).toFixed(2)
               }}%,
               {{
-                injectedPeople?.get()?.country_specific.health.disease[1]
-                  .disease
+                injectedPeople?.get()?.country_specific.health?.disease?.[1]
+                  ?.disease
               }}
               at
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.health.disease[1]
-                    .percentage,
+                  injectedPeople?.get()?.country_specific.health?.disease?.[1]
+                    ?.percentage,
                 ).toFixed(2)
               }}%, and
               {{
-                injectedPeople?.get()?.country_specific.health.disease[2]
-                  .disease
+                injectedPeople?.get()?.country_specific.health?.disease?.[2]
+                  ?.disease
               }}
               at
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.health.disease[2]
-                    .percentage,
+                  injectedPeople?.get()?.country_specific.health?.disease?.[2]
+                    ?.percentage,
                 ).toFixed(2)
               }}%.
             </p>
@@ -1585,14 +1591,16 @@ export default defineNuxtComponent({
             >
               <p class="fs-7 fw-semibold text-black mb-1 lh-150">
                 Top 3 Drinking Water Source in
-                {{ injectedPeople?.get()?.country_specific.location.province }}
+                {{
+                  injectedPeople?.get()?.country_specific?.location?.province
+                }}
               </p>
             </div>
             <div class="d-flex flex-column gap-4">
               <div
                 class="d-flex flex-row justify-content-between align-items-center"
-                v-for="item in injectedPeople?.get()?.country_specific.water
-                  .drink_source"
+                v-for="item in injectedPeople?.get()?.country_specific?.water
+                  ?.drink_source"
                 :key="`highlight-drink-source-${item.source}`"
               >
                 <div class="d-flex flex-row align-items-center gap-3">
@@ -1627,36 +1635,36 @@ export default defineNuxtComponent({
               style="text-align: justify"
             >
               The three most common sources of drinking water in
-              {{ injectedPeople?.get()?.country_specific.location.province }}
+              {{ injectedPeople?.get()?.country_specific?.location?.province }}
               are
               {{
-                injectedPeople?.get()?.country_specific.water.drink_source[0]
-                  .source
+                injectedPeople?.get()?.country_specific?.water
+                  ?.drink_source?.[0]?.source
               }},
               {{
-                injectedPeople?.get()?.country_specific.water.drink_source[1]
-                  .source
+                injectedPeople?.get()?.country_specific?.water
+                  ?.drink_source?.[1]?.source
               }}, and
               {{
-                injectedPeople?.get()?.country_specific.water.drink_source[2]
-                  .source
+                injectedPeople?.get()?.country_specific?.water
+                  ?.drink_source?.[2]?.source
               }}, with proportions of
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.water.drink_source[0]
-                    .percentage,
+                  injectedPeople?.get()?.country_specific?.water
+                    ?.drink_source?.[0]?.percentage,
                 ).toFixed(2)
               }}%,
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.water.drink_source[1]
-                    .percentage,
+                  injectedPeople?.get()?.country_specific?.water
+                    ?.drink_source?.[1]?.percentage,
                 ).toFixed(2)
               }}%, and
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.water.drink_source[2]
-                    .percentage,
+                  injectedPeople?.get()?.country_specific?.water
+                    ?.drink_source?.[2]?.percentage,
                 ).toFixed(2)
               }}%, respectively.
             </span>
@@ -1670,7 +1678,9 @@ export default defineNuxtComponent({
             >
               <p class="fs-7 fw-semibold text-black mb-1 lh-150">
                 Access to Safe Drinking Water in
-                {{ injectedPeople?.get()?.country_specific.location.province }}
+                {{
+                  injectedPeople?.get()?.country_specific?.location?.province
+                }}
               </p>
               <p class="fs-8 fw-medium text-text-light-base-second lh-145">
                 Showing Proportion of household with safe access to drinking
@@ -1722,50 +1732,50 @@ export default defineNuxtComponent({
               style="text-align: justify"
             >
               The proportion of households with access to safe drinking water in
-              {{ injectedPeople?.get()?.country_specific.location.province }} is
-              as follows:
+              {{ injectedPeople?.get()?.country_specific?.location?.province }}
+              is? follows:
               {{
-                injectedPeople?.get()?.country_specific.water.safe_source[0]
-                  .source
+                injectedPeople?.get()?.country_specific?.water?.safe_source?.[0]
+                  ?.source
               }}
               at
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.water.safe_source[0]
-                    .percentage,
+                  injectedPeople?.get()?.country_specific?.water
+                    ?.safe_source?.[0]?.percentage,
                 ).toFixed(2)
               }}%,
               {{
-                injectedPeople?.get()?.country_specific.water.safe_source[1]
-                  .source
+                injectedPeople?.get()?.country_specific?.water?.safe_source?.[1]
+                  ?.source
               }}
               at
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.water.safe_source[1]
-                    .percentage,
+                  injectedPeople?.get()?.country_specific?.water
+                    ?.safe_source?.[1]?.percentage,
                 ).toFixed(2)
               }}%,
               {{
-                injectedPeople?.get()?.country_specific.water.safe_source[2]
-                  .source
+                injectedPeople?.get()?.country_specific?.water?.safe_source?.[2]
+                  ?.source
               }}
               at
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.water.safe_source[2]
-                    .percentage,
+                  injectedPeople?.get()?.country_specific?.water
+                    ?.safe_source?.[2]?.percentage,
                 ).toFixed(2)
               }}%, and
               {{
-                injectedPeople?.get()?.country_specific.water.safe_source[3]
-                  .source
+                injectedPeople?.get()?.country_specific?.water?.safe_source?.[3]
+                  ?.source
               }}
               at
               {{
                 Number(
-                  injectedPeople?.get()?.country_specific.water.safe_source[3]
-                    .percentage,
+                  injectedPeople?.get()?.country_specific?.water
+                    ?.safe_source?.[3]?.percentage,
                 ).toFixed(2)
               }}%
             </span>
@@ -1813,7 +1823,7 @@ export default defineNuxtComponent({
                     Number(
                       injectedPeople
                         ?.get()
-                        ?.country_specific.water.waste_source.find(
+                        ?.country_specific?.water?.waste_source?.find(
                           (item) => item.source === "Covered Storage",
                         )?.percentage,
                     ).toFixed(0)
@@ -1844,7 +1854,7 @@ export default defineNuxtComponent({
                     Number(
                       injectedPeople
                         ?.get()
-                        ?.country_specific.water.waste_source.find(
+                        ?.country_specific?.water?.waste_source?.find(
                           (item) => item.source === "Open Storage",
                         )?.percentage,
                     ).toFixed(0)
@@ -1875,7 +1885,7 @@ export default defineNuxtComponent({
                     Number(
                       injectedPeople
                         ?.get()
-                        ?.country_specific.water.waste_source.find(
+                        ?.country_specific?.water?.waste_source?.find(
                           (item) => item.source === "Direct to Drainage/River",
                         )?.percentage,
                     ).toFixed(0)
@@ -1906,7 +1916,7 @@ export default defineNuxtComponent({
                     Number(
                       injectedPeople
                         ?.get()
-                        ?.country_specific.water.waste_source.find(
+                        ?.country_specific?.water?.waste_source?.find(
                           (item) =>
                             item.source === "No Storage (On the ground)",
                         )?.percentage,

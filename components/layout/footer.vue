@@ -24,7 +24,7 @@ export default defineNuxtComponent({
       <div
         class="col-lg-2 col-md-3 offset-lg-3 offset-md-1 d-flex flex-column pt-md-2 pt-4 px-md-4 px-3"
       >
-        <h6 class="mb-2">{{ $t("headerFooter.F2") }}</h6>
+        <p class="mb-2 fs-7 fw-semibold">{{ $t("headerFooter.F2") }}</p>
         <NuxtLink
           class="text-decoration-none link-light fs-8 fw-light mb-1"
           href="/"
@@ -45,7 +45,7 @@ export default defineNuxtComponent({
         </NuxtLink>
       </div>
       <div class="col-sm-3 d-flex flex-column pt-md-2 pt-4 px-md-4 px-3">
-        <h6 class="mb-2">{{ $t("headerFooter.F3") }}</h6>
+        <p class="mb-2 fs-7 fw-semibold">{{ $t("headerFooter.F3") }}</p>
         <NuxtLink
           class="text-decoration-none link-light fs-8 fw-light mb-1"
           href="https://scenecoalition.org"
