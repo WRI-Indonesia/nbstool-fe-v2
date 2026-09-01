@@ -1,0 +1,109 @@
+# build_runner/cloudbuild-legacy.yaml
+#
+# Production FE deploy — static replacement for the GitLab flow where
+# config_builder.py generated cloudbuild.yaml per run. GitHub trigger pulls
+# the repo directly; GitLab env vars became substitutions / Secret Manager.
+#
+# Flow (unchanged from legacy): build image (secrets as build args — Nuxt bakes
+# them, and they are also set as runtime container-env for nitro proxies and
+# prisma) -> push -> create instance template -> MIG rolling update.
+# This RECREATES VMs — the beta FE container comes back via the startup script
+# (build_runner/startup-beta-fe.sh) baked into the new template.
+#
+# Deliberate upgrades vs the generated config:
+#   - template pins :production-$SHORT_SHA (immutable) instead of mutable
+#     :production; the :production tag is still pushed.
+#   - template name uses $BUILD_ID instead of a random uuid.
+steps:
+- name: gcr.io/cloud-builders/docker
+  id: build
+  entrypoint: bash
+  secretEnv:
+    - 'PRODUCTION_API_URL'
+    - 'PRODUCTION_API_URL_LAYER'
+    - 'PRODUCTION_CMS_KEY'
+    - 'PRODUCTION_CMS_VALUE'
+    - 'PRODUCTION_CMS_PASSWORD'
+  args:
+    - '-c'
+    - |
+      set -euo pipefail
+      docker build \
+        --build-arg API_URL="$$PRODUCTION_API_URL" \
+        --build-arg API_URL_LAYER="$$PRODUCTION_API_URL_LAYER" \
+        --build-arg CMS_KEY="$$PRODUCTION_CMS_KEY" \
+        --build-arg CMS_VALUE="$$PRODUCTION_CMS_VALUE" \
+        --build-arg CMS_PASSWORD="$$PRODUCTION_CMS_PASSWORD" \
+        -t gcr.io/$PROJECT_ID/production-nbs-frontend:production \
+        -t gcr.io/$PROJECT_ID/production-nbs-frontend:production-$SHORT_SHA \
+        .
+
+- name: gcr.io/cloud-builders/docker
+  id: push
+  args:
+    - push
+    - '--all-tags'
+    - 'gcr.io/$PROJECT_ID/production-nbs-frontend'
+
+- name: gcr.io/google.com/cloudsdktool/cloud-sdk
+  id: deploy
+  entrypoint: bash
+  secretEnv:
+    - 'PRODUCTION_API_URL'
+    - 'PRODUCTION_API_URL_LAYER'
+    - 'PRODUCTION_CMS_KEY'
+    - 'PRODUCTION_CMS_VALUE'
+    - 'PRODUCTION_CMS_PASSWORD'
+    - 'PRODUCTION_DATABASE_URL'
+  args:
+    - '-c'
+    - |
+      set -euo pipefail
+
+      TEMPLATE="production-fe-nbs-frontend-$BUILD_ID"
+      IMAGE="gcr.io/$PROJECT_ID/production-nbs-frontend:production-$SHORT_SHA"
+
+      gcloud compute instance-templates create-with-container "$$TEMPLATE" \
+        --container-image "$$IMAGE" \
+        --region asia-southeast1 \
+        --machine-type ${_MACHINE_TYPE} \
+        --boot-disk-type pd-balanced --boot-disk-size 60GB \
+        --tags http-server,https-server,lb-health-check \
+        --shielded-integrity-monitoring --shielded-vtpm \
+        --scopes default,storage-full,cloud-platform,https://www.googleapis.com/auth/drive \
+        --service-account ${_VM_SERVICE_ACCOUNT} \
+        --metadata-from-file startup-script=build_runner/startup-beta-fe.sh \
+        --container-env "PORT=${_PORT},API_URL=$$PRODUCTION_API_URL,API_URL_LAYER=$$PRODUCTION_API_URL_LAYER,CMS_KEY=$$PRODUCTION_CMS_KEY,CMS_VALUE=$$PRODUCTION_CMS_VALUE,CMS_PASSWORD=$$PRODUCTION_CMS_PASSWORD,DATABASE_URL=$$PRODUCTION_DATABASE_URL"
+
+      gcloud compute instance-groups managed rolling-action start-update ${_MIG_NAME} \
+        --replacement-method substitute \
+        --version "template=$$TEMPLATE" \
+        --zone ${_ZONE} \
+        --max-unavailable 50%
+
+availableSecrets:
+  secretManager:
+  - versionName: projects/$PROJECT_NUMBER/secrets/PRODUCTION_API_URL/versions/latest
+    env: PRODUCTION_API_URL
+  - versionName: projects/$PROJECT_NUMBER/secrets/PRODUCTION_API_URL_LAYER/versions/latest
+    env: PRODUCTION_API_URL_LAYER
+  - versionName: projects/$PROJECT_NUMBER/secrets/PRODUCTION_CMS_KEY/versions/latest
+    env: PRODUCTION_CMS_KEY
+  - versionName: projects/$PROJECT_NUMBER/secrets/PRODUCTION_CMS_VALUE/versions/latest
+    env: PRODUCTION_CMS_VALUE
+  - versionName: projects/$PROJECT_NUMBER/secrets/PRODUCTION_CMS_PASSWORD/versions/latest
+    env: PRODUCTION_CMS_PASSWORD
+  - versionName: projects/$PROJECT_NUMBER/secrets/PRODUCTION_DATABASE_URL/versions/latest
+    env: PRODUCTION_DATABASE_URL
+
+substitutions:
+  _MIG_NAME: production-fe-nbs-frontend
+  _ZONE: asia-southeast1-b
+  _MACHINE_TYPE: c2d-highcpu-2
+  _PORT: '80'
+  _VM_SERVICE_ACCOUNT: 42440379229-compute@developer.gserviceaccount.com
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+timeout: 1600s
