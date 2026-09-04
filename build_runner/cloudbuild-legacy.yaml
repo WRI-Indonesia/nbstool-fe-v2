@@ -100,7 +100,7 @@ substitutions:
   _MIG_NAME: production-fe-nbs-frontend
   _ZONE: asia-southeast1-b
   _MACHINE_TYPE: c2d-highcpu-2
-  _PORT: '80'
+  _PORT: '3000'
   _VM_SERVICE_ACCOUNT: 42440379229-compute@developer.gserviceaccount.com
 
 options:
