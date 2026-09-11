@@ -1,6 +1,7 @@
 <template>
   <main>
     <CookiesPopup />
+    <VersionModal />
     <LayoutHeader />
     <slot />
     <LayoutFooter />
