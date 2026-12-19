@@ -65,6 +65,10 @@ export default defineNuxtConfig({
       // cmsKey: process.env.CMS_KEY,
       // cmsValue: process.env.CMS_VALUE,
       apiUrl: "/nbstool-api",
+      // runtime override: NUXT_PUBLIC_RECAPTCHA_SITE_KEY
+      recaptchaSiteKey:
+        process.env.RECAPTCHA_SITE_KEY ||
+        "6LdmJNopAAAAAK298iYZnFJhfkHNskGH7to-2CkY",
     },
     cmsPassword: process.env.CMS_PASSWORD,
     cmsKey: process.env.CMS_KEY,

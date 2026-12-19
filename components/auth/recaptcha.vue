@@ -40,7 +40,7 @@ export default defineNuxtComponent({
     <ClientOnly>
       <div
         class="g-recaptcha"
-        data-sitekey="6LdmJNopAAAAAK298iYZnFJhfkHNskGH7to-2CkY"
+        :data-sitekey="$config.public.recaptchaSiteKey"
         data-callback="recaptchaCallback"
         data-expired-callback="recaptchaExpiredCallback"
         data-error-callback="recaptchaErrorCallback"
