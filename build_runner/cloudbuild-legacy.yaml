@@ -14,6 +14,11 @@
 #   - template pins :production-$SHORT_SHA (immutable) instead of mutable
 #     :production; the :production tag is still pushed.
 #   - template name uses $BUILD_ID instead of a random uuid.
+#
+# Tracking IDs are public (they ship to the browser), so they are plain
+# substitutions, not secrets. GA + reCAPTCHA are baked at build time;
+# Clarity is read at runtime by its nitro plugin (MICROSOFT_CLARITY_ID),
+# empty = disabled. Override per trigger in the Cloud Build UI.
 steps:
 - name: gcr.io/cloud-builders/docker
   id: build
@@ -34,6 +39,8 @@ steps:
         --build-arg CMS_KEY="$$PRODUCTION_CMS_KEY" \
         --build-arg CMS_VALUE="$$PRODUCTION_CMS_VALUE" \
         --build-arg CMS_PASSWORD="$$PRODUCTION_CMS_PASSWORD" \
+        --build-arg GA_KEY="${_GA_KEY}" \
+        --build-arg RECAPTCHA_SITE_KEY="${_RECAPTCHA_SITE_KEY}" \
         -t gcr.io/$PROJECT_ID/production-nbs-frontend:production \
         -t gcr.io/$PROJECT_ID/production-nbs-frontend:production-$SHORT_SHA \
         .
@@ -73,7 +80,7 @@ steps:
         --scopes default,storage-full,cloud-platform,https://www.googleapis.com/auth/drive \
         --service-account ${_VM_SERVICE_ACCOUNT} \
         --metadata-from-file startup-script=build_runner/startup-beta-fe.sh \
-        --container-env "PORT=${_PORT},API_URL=$$PRODUCTION_API_URL,API_URL_LAYER=$$PRODUCTION_API_URL_LAYER,CMS_KEY=$$PRODUCTION_CMS_KEY,CMS_VALUE=$$PRODUCTION_CMS_VALUE,CMS_PASSWORD=$$PRODUCTION_CMS_PASSWORD,DATABASE_URL=$$PRODUCTION_DATABASE_URL"
+        --container-env "PORT=${_PORT},API_URL=$$PRODUCTION_API_URL,API_URL_LAYER=$$PRODUCTION_API_URL_LAYER,CMS_KEY=$$PRODUCTION_CMS_KEY,CMS_VALUE=$$PRODUCTION_CMS_VALUE,CMS_PASSWORD=$$PRODUCTION_CMS_PASSWORD,DATABASE_URL=$$PRODUCTION_DATABASE_URL,MICROSOFT_CLARITY_ID=${_CLARITY_ID}"
 
       gcloud compute instance-groups managed rolling-action start-update ${_MIG_NAME} \
         --replacement-method substitute \
@@ -102,6 +109,9 @@ substitutions:
   _MACHINE_TYPE: c2d-highcpu-2
   _PORT: '3000'
   _VM_SERVICE_ACCOUNT: 42440379229-compute@developer.gserviceaccount.com
+  _GA_KEY: G-0RFHR76JK7
+  _RECAPTCHA_SITE_KEY: 6LdmJNopAAAAAK298iYZnFJhfkHNskGH7to-2CkY
+  _CLARITY_ID: ''
 
 options:
   logging: CLOUD_LOGGING_ONLY
