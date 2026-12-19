@@ -282,6 +282,14 @@ export default defineNuxtComponent({
                       >
                         Export Project Data
                       </button>
+                      <button
+                        class="btn btn-green-primary btn-sm w-100 rounded-pill fs-9 mt-2"
+                        data-bs-toggle="modal"
+                        data-bs-target="#sendIncubatorModal"
+                      >
+                        Send to Incubator
+                        <Icon name="tabler:send" class="fs-8" />
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -300,6 +308,7 @@ export default defineNuxtComponent({
         </section>
       </div>
     </div>
+    <ProjectManagementDetailSendIncubatorModal :project-id="sessionId" />
   </section>
 </template>
 

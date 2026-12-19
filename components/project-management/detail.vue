@@ -57,7 +57,6 @@ export default defineNuxtComponent({
   data() {
     return {
       idsDownloading: [] as Array<string>,
-      idsSending: [] as Array<string>,
       projectDocuments: [] as IProjectDocument[],
       projectId: null as null | string | string[],
     };
@@ -131,40 +130,6 @@ export default defineNuxtComponent({
         .catch((e) => alert(e))
         .finally(() => {
           this.idsDownloading = this.idsDownloading.filter(
-            (item) => item !== doc.document_id,
-          );
-          this.handleCloseModal();
-        });
-    },
-    onSendDocument(doc: IProjectDocument) {
-      if (this.idsSending.includes(doc.document_id)) return;
-      this.idsSending.push(doc.document_id);
-      return axios({
-        url: `${this.apiUrl}/incubators/review`,
-        method: "POST",
-        data: {
-          document_id: doc.document_id,
-        },
-        responseType: "blob",
-      })
-        .then(() => {
-          // create file link in browser's memory
-          // const href = URL.createObjectURL(response.data);
-          // // create "a" HTML element with href to file & click
-          // const link = document.createElement("a");
-          // link.href = href;
-          // link.setAttribute("download", `${doc.document_name}.docx`); // or any other extension
-          // document.body.appendChild(link);
-          // link.click();
-          // // clean up "a" element & remove ObjectURL
-          // document.body.removeChild(link);
-          // URL.revokeObjectURL(href);
-          const { $toast } = useNuxtApp();
-          $toast.success("Document has been succesfully sent for review !");
-        })
-        .catch((e) => alert(e))
-        .finally(() => {
-          this.idsSending = this.idsSending.filter(
             (item) => item !== doc.document_id,
           );
           this.handleCloseModal();
@@ -294,26 +259,6 @@ export default defineNuxtComponent({
                     role="status"
                   >
                     <span class="visually-hidden">Loading...</span>
-                  </div>
-                </button>
-                <button
-                  class="btn btn-sm btn-green-primary rounded-pill fs-9"
-                  :style="{ width: currentProject ? '150px' : '50px' }"
-                  @click="onSendDocument(document)"
-                  title="Submit"
-                >
-                  <div class="all-center gap-1">
-                    <div v-if="!idsSending.includes(document.document_id)">
-                      {{ currentProject ? "Submit" : "" }}
-                      <Icon name="tabler:send" class="fs-8" />
-                    </div>
-                    <div
-                      v-else
-                      class="spinner-border text-white spinner-grow-sm fs-10"
-                      role="status"
-                    >
-                      <span class="visually-hidden">Loading...</span>
-                    </div>
                   </div>
                 </button>
               </div>
