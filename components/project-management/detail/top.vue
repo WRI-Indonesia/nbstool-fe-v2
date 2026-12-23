@@ -282,7 +282,9 @@ export default defineNuxtComponent({
                       >
                         Export Project Data
                       </button>
+                      <!-- hidden for now: re-enable by removing v-if="false" -->
                       <button
+                        v-if="false"
                         class="btn btn-green-primary btn-sm w-100 rounded-pill fs-9 mt-2"
                         data-bs-toggle="modal"
                         data-bs-target="#sendIncubatorModal"
